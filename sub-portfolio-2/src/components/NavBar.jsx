@@ -2,9 +2,11 @@ import { useEffect, useState } from "react"
 import { navLinks } from "../constants"
 
 const NavBar = () => {
+
     // track if the user has scrolled down the page
     const [scrolled, setScrolled] = useState(false);
 
+    
     useEffect(() => {
         // create an event listener for when the user scrolls
         const handleScroll = () => {
