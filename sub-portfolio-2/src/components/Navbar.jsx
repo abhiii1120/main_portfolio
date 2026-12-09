@@ -1,128 +1,53 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { usePageTransition } from "../context/usePageTransition";
+import { useEffect, useState } from "react"
+import { navLinks } from "../constants"
 
-export default function Navbar() {
-  const navRef = useRef(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { navigateWithTransition } = usePageTransition();
+const NavBar = () => {
+    // track if the user has scrolled down the page
+    const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const hoverUnderlines = navRef.current.querySelectorAll(".hover-underline");
-      const listeners = [];
+    useEffect(() => {
+        // create an event listener for when the user scrolls
+        const handleScroll = () => {
 
-      hoverUnderlines.forEach((element) => {
-        const line = element.querySelector(".line");
-        const onEnter = () => {
-          gsap.to(line, {
-            width: "100%",
-            duration: 0.75,
-            delay: 0.1,
-            ease: "power2.out",
-          });
-        };
-        const onLeave = () => {
-          gsap.to(line, {
-            width: "0%",
-            duration: 0.5,
-            ease: "power2.in",
-          });
+            //check if the user has scrolled down at least 10px
+            //if so, set the state to true
+            const isScrolled = window.scrollY > 10;
+            setScrolled(true);
         };
 
-        element.addEventListener("mouseenter", onEnter);
-        element.addEventListener("mouseleave", onLeave);
-        listeners.push({ element, onEnter, onLeave });
-      });
+        //add the event listener to the window
+        window.addEventListener("scroll",handleScroll);
 
-      return () => {
-        listeners.forEach(({ element, onEnter, onLeave }) => {
-          element.removeEventListener("mouseenter", onEnter);
-          element.removeEventListener("mouseleave", onLeave);
-        });
-      };
-    }, navRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleNavClick = (e, to, options) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    navigateWithTransition(to, options);
-  };
+        // cleanup the event listener when the component is unmounted
+        return () => window.removeEventListener("scroll",handleScroll);
+    },[])
 
   return (
-    <>
-      <div className="navbar" ref={navRef}>
-        <nav>
-          <div className="main-logo hover-underline">
-            <a href="/" onClick={(e) => handleNavClick(e, "/")}>
-              {" "}
-              © Abhi Design &amp; Strategy
-            </a>
-            <div className="line"></div>
-          </div>
-          <div className="sub-menu hover-underline">
-            <a
-              href="/#projects"
-              onClick={(e) => handleNavClick(e, "/", { scrollTarget: "#projects" })}
-            >
-              {" "}
-              Projects
-            </a>
-            <div className="line"></div>
-          </div>
-          <div className="sub-menu hover-underline">
-            <a href="/about" onClick={(e) => handleNavClick(e, "/about")}>
-              {" "}
-              About
-            </a>
-            <div className="line"></div>
-          </div>
-          <div className="sub-menu hover-underline">
-            <a href="/contacts" onClick={(e) => handleNavClick(e, "/contacts")}>
-              {" "}
-              Contact
-            </a>
-            <div className="line"></div>
-          </div>
-          <i
-            className="ri-menu-line"
-            onClick={() => setMenuOpen(true)}
-            role="button"
-            aria-label="Open navigation menu"
-          ></i>
-        </nav>
-      </div>
+    <header className={`navbar ${scrolled ? "scrolled" :"not-scrolled"}`}>
+        <div className="inner">
+            <a href="#hero" className="logo">Abhinay</a>
 
-      {menuOpen && (
-        <div className="mobile-menu-overlay">
-          <button
-            type="button"
-            className="mobile-menu-close"
-            onClick={() => setMenuOpen(false)}
-            aria-label="Close navigation menu"
-          >
-            <i className="ri-close-line"></i>
-          </button>
-          <a href="/" onClick={(e) => handleNavClick(e, "/")}>
-            Home
-          </a>
-          <a
-            href="/#projects"
-            onClick={(e) => handleNavClick(e, "/", { scrollTarget: "#projects" })}
-          >
-            Projects
-          </a>
-          <a href="/about" onClick={(e) => handleNavClick(e, "/about")}>
-            About
-          </a>
-          <a href="/contacts" onClick={(e) => handleNavClick(e, "/contacts")}>
-            Contact
-          </a>
+            <nav className="desktop">
+                <ul>
+                    {navLinks.map(({link,name}) => (
+                        <li key={name} className="group">
+                            <a href={link}>
+                                <span>{name}</span>
+                                <span className="underline"/>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+
+            <a href="#contact" className="contact-btn group">
+                <div className="inner">
+                    <span>Contact me</span>
+                </div>
+            </a>
         </div>
-      )}
-    </>
-  );
+    </header>
+  )
 }
+
+export default NavBar
