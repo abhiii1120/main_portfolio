@@ -3,44 +3,52 @@ import { Canvas } from "@react-three/fiber";
 import HackerRoom from "../components/HackerRoom";
 import CanvasLoader from "../components/CanvasLoader";
 import { Leva, useControls } from "leva";
+import { useMediaQuery } from "react-responsive";
+import { calculateSizes } from "../constants";
+import Target from "../components/Target";
 const Hero = () => {
-  const x = useControls("HackerRoom", {
-    positionX: {
-      value: 2.5,
-      min: -10,
-      max: 10,
-    },
-    positionY: {
-      value: 2.5,
-      min: -10,
-      max: 10,
-    },
-    positionZ: {
-      value: 2.5,
-      min: -10,
-      max: 10,
-    },
-    rotationX:{
-        value:0,
-        min:-10,
-        max:10
-    },
-    rotationY:{
-        value:0,
-        min:-10,
-        max:10
-    },
-    rotationZ:{
-        value:0,
-        min:-10,
-        max:10
-    },
-    scale:{
-        value:1,
-        min:0.1,
-        max:10
-    }
-  });
+  // const x = useControls("HackerRoom", {
+  //   positionX: {
+  //     value: 2.5,
+  //     min: -10,
+  //     max: 10,
+  //   },
+  //   positionY: {
+  //     value: 2.5,
+  //     min: -10,
+  //     max: 10,
+  //   },
+  //   positionZ: {
+  //     value: 2.5,
+  //     min: -10,
+  //     max: 10,
+  //   },
+  //   rotationX: {
+  //     value: 0,
+  //     min: -10,
+  //     max: 10,
+  //   },
+  //   rotationY: {
+  //     value: 0,
+  //     min: -10,
+  //     max: 10,
+  //   },
+  //   rotationZ: {
+  //     value: 0,
+  //     min: -10,
+  //     max: 10,
+  //   },
+  //   scale: {
+  //     value: 1,
+  //     min: 0.1,
+  //     max: 10,
+  //   },
+  // });
+  const isMobile = useMediaQuery({ maxWidth: 768 });
+  const isSmall = useMediaQuery({ maxWidth: 440 });
+  const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1024 });
+
+  const sizes = calculateSizes(isSmall, isMobile, isTablet);
 
   return (
     <section className="min-h-screen w-full flex flex-col relative">
@@ -55,19 +63,29 @@ const Hero = () => {
       </div>
 
       <div className="w-full h-full absolute inset-0">
-        <Leva />
+        {/* <Leva /> */}
         <Canvas className="w-full h-full">
           <Suspense fallback={<CanvasLoader />}>
-            <perspectiveCamera makeDefault position={[0, 0, 30]} />
+            <perspectiveCamera makeDefault position={[0, 0, 20]} />
 
             <HackerRoom
-            //   scale={[x.scale, x.scale, x.scale]}
-            //   position={[x.rotationX, x.rotationY, x.rotationZ]}
-            //   rotation={[x.positionX, x.positionY, x.positionZ]}
-              position={[1, -4, -3]}
+              //   scale={[x.scale, x.scale, x.scale]}
+              //   position={[x.rotationX, x.rotationY, x.rotationZ]}
+              //   rotation={[x.positionX, x.positionY, x.positionZ]}
+              position={sizes.deskPosition}
               rotation={[0, -Math.PI, 0]}
-              scale={0.05}
+              scale={sizes.deskScale}
             />
+            <group>
+              <Target
+                position={sizes.targetPosition}
+                scale={0.75}
+                rotation={[0.6,-6.0,0.4]}
+                // scale={[x.scale, x.scale, x.scale]}
+                // rotation={[x.rotationX, x.rotationY, x.rotationZ]}
+                // position={[x.positionX, x.positionY, x.positionZ]}
+              />
+            </group>
             <ambientLight intensity={1} />
             <directionalLight />
           </Suspense>
