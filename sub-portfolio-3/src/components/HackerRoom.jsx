@@ -4,18 +4,128 @@ Command: npx gltfjsx@6.5.0 hacker-room-new.glb -T
 Files: hacker-room-new.glb [34.62MB] > /Users/hsuwinlat/Desktop/jsm pj/threejscc-portfolio/public/models/hacker-room-new-transformed.glb [2.56MB] (93%)
 */
 
+import { useMemo } from 'react';
 import { useGLTF, useTexture } from '@react-three/drei';
+import * as THREE from 'three';
+
+const buildScreenGeometry = (sourceGeo, triangleIndices) => {
+  const posAttr = sourceGeo.getAttribute('position');
+  const normalAttr = sourceGeo.getAttribute('normal');
+  const uvAttr = sourceGeo.getAttribute('uv');
+
+  const vertexMap = new Map();
+  const positions = [];
+  const normals = [];
+  const uvs = [];
+  const indices = [];
+
+  for (const oldIdx of triangleIndices) {
+    let newIdx = vertexMap.get(oldIdx);
+    if (newIdx === undefined) {
+      newIdx = positions.length / 3;
+      vertexMap.set(oldIdx, newIdx);
+      positions.push(posAttr.getX(oldIdx), posAttr.getY(oldIdx), posAttr.getZ(oldIdx));
+      if (normalAttr) {
+        normals.push(normalAttr.getX(oldIdx), normalAttr.getY(oldIdx), normalAttr.getZ(oldIdx));
+      }
+      if (uvAttr) {
+        uvs.push(uvAttr.getX(oldIdx), uvAttr.getY(oldIdx));
+      }
+    }
+    indices.push(newIdx);
+  }
+
+  // Normalize UVs to [0, 1] so each screen displays the full texture independently
+  if (uvs.length > 0) {
+    let minU = Infinity;
+    let maxU = -Infinity;
+    let minV = Infinity;
+    let maxV = -Infinity;
+
+    for (let i = 0; i < uvs.length; i += 2) {
+      if (uvs[i] < minU) minU = uvs[i];
+      if (uvs[i] > maxU) maxU = uvs[i];
+      if (uvs[i + 1] < minV) minV = uvs[i + 1];
+      if (uvs[i + 1] > maxV) maxV = uvs[i + 1];
+    }
+
+    const spanU = maxU - minU || 1;
+    const spanV = maxV - minV || 1;
+
+    for (let i = 0; i < uvs.length; i += 2) {
+      uvs[i] = (uvs[i] - minU) / spanU;
+      uvs[i + 1] = (uvs[i + 1] - minV) / spanV;
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  if (normals.length > 0) {
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  }
+  if (uvs.length > 0) {
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  }
+  geo.setIndex(indices);
+  geo.computeBoundingSphere();
+  return geo;
+};
+
+const splitScreenGeometries = (sourceGeo) => {
+  const posAttr = sourceGeo.getAttribute('position');
+  const index = sourceGeo.getIndex();
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+  }
+  const midX = (minX + maxX) / 2;
+
+  const firstGroup = [];
+  const secondGroup = [];
+  const count = index ? index.count : posAttr.count;
+
+  for (let i = 0; i < count; i += 3) {
+    const a = index ? index.getX(i) : i;
+    const b = index ? index.getX(i + 1) : i + 1;
+    const c = index ? index.getX(i + 2) : i + 2;
+    const centerX = (posAttr.getX(a) + posAttr.getX(b) + posAttr.getX(c)) / 3;
+
+    if (centerX < midX) {
+      firstGroup.push(a, b, c);
+    } else {
+      secondGroup.push(a, b, c);
+    }
+  }
+
+  return [
+    buildScreenGeometry(sourceGeo, firstGroup),
+    buildScreenGeometry(sourceGeo, secondGroup),
+  ];
+};
 
 const HackerRoom = (props) => {
   const { nodes, materials } = useGLTF('/models/hacker-room.glb');
 
   const monitortxt = useTexture('textures/desk/monitor.png');
-  const screenTxt = useTexture('textures/desk/screen.png');
+  const mainScreenTxt = useTexture('textures/desk/screen.png');
+  const sideScreenTxt = useTexture('textures/desk/screen.png');
+
+  const [mainScreenGeo, sideScreenGeo] = useMemo(
+    () => splitScreenGeometries(nodes.screen_screens_0.geometry),
+    [nodes.screen_screens_0.geometry],
+  );
 
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes.screen_screens_0.geometry} material={materials.screens}>
-        <meshMatcapMaterial map={screenTxt} />
+      <mesh geometry={mainScreenGeo} material={materials.screens}>
+        <meshMatcapMaterial map={mainScreenTxt} />
+      </mesh>
+      <mesh geometry={sideScreenGeo} material={materials.screens}>
+        <meshMatcapMaterial map={sideScreenTxt} />
       </mesh>
       <mesh geometry={nodes.screen_glass_glass_0.geometry} material={materials.glass} />
       <mesh geometry={nodes.table_table_mat_0_1.geometry} material={materials.table_mat} />
