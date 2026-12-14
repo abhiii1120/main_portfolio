@@ -12,24 +12,30 @@ const Contact = () => {
 
   const [loading, setLoading] = useState(false);
 
-  //service_22jptv8
-
   const onSubmit = async (data) => {
-    console.log(data);
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      console.error("Missing EmailJS environment variables");
+      alert("Email service is not configured.");
+      return;
+    }
 
     setLoading(true);
     try {
       await emailjs.send(
-        "service_22jptv8",
-        "template_7vs2msa",
+        serviceId,
+        templateId,
         {
           from_name: data.name,
-          to_name: "abhinay",
+          to_name: import.meta.env.VITE_EMAILJS_TO_NAME || "abhinay",
           from_email: data.email,
-          to_email: "abhinaymhatre1234@gmail.com",
+          to_email: import.meta.env.VITE_EMAILJS_TO_EMAIL || "abhinaymhatre1234@gmail.com",
           message: data.message,
         },
-        "Qo-a2f0-Pk0vT8qkp",
+        publicKey,
       );
       alert("Your message has been sent!");
       reset();
