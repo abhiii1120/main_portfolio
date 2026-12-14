@@ -13,7 +13,7 @@ const Developer = ({ animationName = 'idle', ...props }) => {
   const group = useRef();
   const { nodes, materials } = useGLTF('/models/luffy_rigged.glb');
 
-  const { animations: idleAnimation } = useFBX('/models/animations/Idle.fbx');
+  const { animations: idleAnimation } = useFBX('/models/animations/idle.fbx');
 
   const animations = useMemo(() => {
     if (!idleAnimation?.[0]) return [];
