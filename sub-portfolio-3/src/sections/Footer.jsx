@@ -18,7 +18,7 @@ const Footer = () => {
                 <img src="/assets/instagram.svg" alt="github" className="w-1/2 h-1/2" />
             </div>
         </div>
-        <p className="text-white-500">@ 2026 Abhinay. All rights reserved.</p>
+        <p className="text-white-500">© 2026 Abhinay Mhatre. All rights reserved.</p>
     </section>
   );
 };

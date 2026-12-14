@@ -24,10 +24,9 @@ const About = () => {
               className="w-full sm:h-69 h-fit object-contain"
             />
             <div>
-              <p className="grid-headtext">Hi, I'm Abhinay</p>
+              <p className="grid-headtext">Hi, I'm Abhinay Mhatre</p>
               <p className="grid-subtext">
-                With 1 years of experience, I have honed my skills in both frontend and 
-                backend dev, creating dynamic and responsive websites.
+                Full-Stack Developer with 1+ year of industry experience in React and UI/UX design, building AI-powered applications with Node.js, LangChain, and AWS.
               </p>
             </div>
           </div>
@@ -37,13 +36,12 @@ const About = () => {
             <img
               src="assets/grid2.png"
               alt="grid-2"
-              className="w-full sm:h=69 h-fit object-contain"
+              className="w-full sm:h-69 h-fit object-contain"
             />
             <div>
               <p className="grid-headtext">Tech Stack</p>
               <p className="grid-subtext">
-                I specialize in a variety of languages, framework, and tools
-                that allow me to build robust and scalable applications
+                JavaScript, TypeScript, React, Redux, TanStack Query, Tailwind CSS, Node.js, Express, MongoDB, Redis, RabbitMQ, LangChain, Docker, Kubernetes, and AWS.
               </p>
             </div>
           </div>
@@ -66,7 +64,7 @@ const About = () => {
             <p className="grid-headtext">
                 I'm very flexible with time zone communications & locations
             </p>
-            <p className="grid-subtext">i'm based in India, with remote work available.</p>
+            <p className="grid-subtext">I&apos;m based in Navi Mumbai, India, with remote work available.</p>
             <Button name={'Contact Me'} isBeam containerClass={"w-full mt-10"}/>
             </div>
           </div>
