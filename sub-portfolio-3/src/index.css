@@ -228,3 +228,18 @@ body {
     transform: rotate(360deg);
   }
 }
+
+@keyframes iso-brick-wave {
+  0%,
+  15% {
+    transform: translate(0px, 0px);
+  }
+  42%,
+  58% {
+    transform: translate(26px, 15px);
+  }
+  85%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
