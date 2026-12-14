@@ -46,7 +46,7 @@ const Experience = () => {
     // });
 
   return (
-    <section className="c-space my-20">
+    <section className="c-space my-20" id="work">
       <div className="w-full text-white-600">
         <h3 className="head-text">My Work Experience</h3>
 
@@ -54,7 +54,7 @@ const Experience = () => {
           <div className="work-canvas">
             {/* <Leva /> */}
             <Canvas>
-              <ambientLight intensity={7} />
+              <ambientLight intensity={1} />
               <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
               <directionalLight position={[10, 10, 10]} intensity={1} />
               <OrbitControls
