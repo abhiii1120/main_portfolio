@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar";
 import SocialIcons from "../components/SocialIcons";
 import Footer from "../components/Footer";
 import ImageTrail from "../components/ImageTrail";
-import { projectsData, testimonialsData } from "../data/portfolioData";
+import { projectsData } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
 import { useTheme } from "../context/ThemeContext";
 
@@ -14,9 +14,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function HomePage() {
   const pageRef = useRef(null);
-  const testimonialTextRef = useRef(null);
-  const hasClickedTestimonialRef = useRef(false);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   const { navigateWithTransition } = usePageTransition();
   const { theme } = useTheme();
@@ -146,64 +143,17 @@ export default function HomePage() {
     };
   }, [theme]);
 
-  // Testimonials text reveal (scroll-triggered initially, immediate color when switched)
-  useEffect(() => {
-    const container = testimonialTextRef.current;
-    if (!container) return;
-
-    const splitInstances = [];
-    const ctx = gsap.context(() => {
-      const whiteEl = container.querySelector(".testimonials-white-text");
-      const orangeEl = container.querySelector(".testimonials-orange-text");
-
-      if (hasClickedTestimonialRef.current) {
-        if (whiteEl) whiteEl.style.color = "#fff";
-        if (orangeEl) orangeEl.style.color = "#f05038";
-        return;
-      }
-
-      const tWhite = new SplitType(whiteEl, {
-        types: "chars",
-        tagName: "span",
-      });
-      const tOrange = new SplitType(orangeEl, {
-        types: "chars",
-        tagName: "span",
-      });
-      splitInstances.push(tWhite, tOrange);
-
-      gsap.set(container.querySelectorAll(".char"), { display: "inline" });
-
-      const t3 = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".testimonial",
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1,
-        },
-      });
-
-      const startColor = theme === "light" ? "#dad7cf" : "#222";
-      const whiteEnd = theme === "light" ? "#141414" : "#ffffff";
-
-      t3.fromTo(
-        tWhite.chars,
-        { color: startColor },
-        { color: whiteEnd, stagger: 1.25, duration: 1 },
-      ).fromTo(
-        tOrange.chars,
-        { color: startColor },
-        { color: "#f05038", stagger: 1.25, duration: 1 },
-      );
-    }, container);
-
-    return () => {
-      ctx.revert();
-      splitInstances.forEach((instance) => instance.revert());
-    };
-  }, [activeTestimonial, theme]);
-
-  const currentTestimonial = testimonialsData[activeTestimonial];
+  const resumeTools = [
+    "React.js",
+    "TypeScript",
+    "Next.js",
+    "Node.js",
+    "LangChain",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Figma",
+  ];
 
   return (
     <div ref={pageRef} style={{ height: "100%", width: "100%" }}>
@@ -414,50 +364,106 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="testimonials">
-        <div className="title">// Testimonials</div>
-        <div className="testimonials-container">
-          <div className="testimonial">
-            <div className="left-container">
-              <div
-                className="revealing-text"
-                key={activeTestimonial}
-                ref={testimonialTextRef}
-              >
-                <span className="number">
-                  <span className="orange-number">
-                    {currentTestimonial.number}
-                  </span>
-                  /03
-                </span>
-                <span className="testimonials-white-text">
-                  {currentTestimonial.whiteText}
-                </span>
-                <span className="testimonials-orange-text">
-                  {currentTestimonial.orangeText}
-                </span>
-              </div>
-              <div className="name-container">
-                {currentTestimonial.name}{" "}
-                <span className="designation">
-                  {currentTestimonial.designation}
-                </span>
-              </div>
+      <section className="resume-section">
+        <div className="resume-header">
+          <h2 className="resume-title">My résumé</h2>
+          <p className="resume-subtitle">
+            The short version: experience, education and tools, on one page.
+          </p>
+        </div>
+
+        <div className="resume-grid">
+          <div className="resume-card">
+            <div className="resume-card-top">
+              <span className="resume-card-eyebrow">Abhinay Mhatre</span>
+              <h3 className="resume-card-headline">
+                Full-Stack Developer &amp; UI/UX designer, building AI-powered
+                web apps end to end.
+              </h3>
             </div>
-            <div className="right-container">
-              {testimonialsData.map((t, idx) => (
-                <div
-                  key={t.number}
-                  className={`image-1 ${activeTestimonial === idx ? "active" : ""}`}
-                  style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    hasClickedTestimonialRef.current = true;
-                    setActiveTestimonial(idx);
-                  }}
+
+            <div className="resume-card-footer">
+              <div className="resume-card-actions">
+                <a
+                  href="/Abhinay_Mhatre_Resume.pdf"
+                  download="Abhinay_Mhatre_Resume.pdf"
+                  className="resume-download-btn"
                 >
-                  <img src={t.image} alt={t.name} />
-                </div>
-              ))}
+                  <span>Download CV</span>
+                  <span className="resume-download-circle" aria-hidden="true">
+                    <i className="ri-arrow-right-line"></i>
+                  </span>
+                </a>
+                <a
+                  href="/Abhinay_Mhatre_Resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="resume-browser-link"
+                >
+                  View in browser
+                </a>
+              </div>
+
+              <span className="resume-card-meta">
+                PDF · 1 page · Navi Mumbai, India
+              </span>
+            </div>
+          </div>
+
+          <div className="resume-rows">
+            <div className="resume-row">
+              <span className="resume-row-label">Latest</span>
+              <div className="resume-row-main">
+                <strong className="resume-row-title">
+                  Software Developer, Comflex Tech
+                </strong>
+                <p className="resume-row-desc">
+                  Designed UI/UX in Figma for 2 web platforms and built React
+                  frontends across 3 company projects, including an
+                  import-export portal with 6–7 multi-step forms.
+                </p>
+              </div>
+              <span className="resume-row-date">Apr 2025 – Mar 2026</span>
+            </div>
+
+            <div className="resume-row">
+              <span className="resume-row-label">Before</span>
+              <div className="resume-row-main">
+                <strong className="resume-row-title">
+                  Internship Trainee, Comflex Tech
+                </strong>
+                <p className="resume-row-desc">
+                  Developed a Python application for bidirectional JSON–Excel
+                  conversion, a responsive doctor website UI, and dynamic
+                  HTML/Tailwind CSS pages.
+                </p>
+              </div>
+              <span className="resume-row-date">Apr 2024 – Jun 2024</span>
+            </div>
+
+            <div className="resume-row">
+              <span className="resume-row-label">Education</span>
+              <div className="resume-row-main">
+                <strong className="resume-row-title">
+                  B.Sc. in Computer Science
+                </strong>
+                <p className="resume-row-desc">
+                  Pillai College of Arts, Commerce &amp; Science, Panvel · CGPA:
+                  9.07/10
+                </p>
+              </div>
+              <span className="resume-row-date">2022 – 2025</span>
+            </div>
+
+            <div className="resume-row resume-row-tools">
+              <span className="resume-row-label">Tools</span>
+              <div className="resume-tools-list">
+                {resumeTools.map((tool) => (
+                  <span className="resume-tool-pill" key={tool}>
+                    {tool}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
