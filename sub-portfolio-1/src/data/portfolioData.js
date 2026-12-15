@@ -1,5 +1,26 @@
 export const projectsData = [
   {
+    year: 2026,
+    heading: "Cove",
+    titleFirstWord: "Cove",
+    titleSecondWord: "AI",
+    desc: "Full-stack AI chat assistant featuring streaming responses (SSE), live web search, long-term user memory, and document RAG with cited answers — plus text-to-image, image-to-image, and PDF generation, deployed on AWS.",
+    overview:
+      "Cove is a full-stack AI chat assistant built with React, TypeScript, Express, MongoDB, LangChain, and Gemini. It supports streaming SSE responses, live web search via Tavily, long-term user memory, and document RAG for PDF and text uploads with cited answers, alongside text-to-image, image-to-image, and PDF generation. Secured with Google OAuth, JWT refresh-token rotation, and rate limiting, and deployed on AWS using ECS, ECR, and CloudFront.",
+    img: "/images/cove/cove-login.png",
+    backgroundImage: "/images/cove/cove_mainpage.png",
+    images: [
+      "/images/cove/cove-login.png",
+      "/images/cove/cove-mainpage.png",
+      "/images/cove/cove-image-gen.jpg",
+      "/images/cove/cove-account.png",
+    ],
+    firstPreset: "Full-Stack AI",
+    secondPreset: "RAG & GenAI",
+    thirdPreset: "AWS Cloud",
+    src: "cove",
+  },
+  {
     year: 2020,
     heading: "Formula Vintage",
     titleFirstWord: "Formula",
@@ -118,27 +139,21 @@ export const testimonialsData = [
 
 export const experienceData = [
   {
-    name: "Comflex Technologies",
+    name: "Comflex Tech",
     post: "Software Developer",
-    duration: "April 2025 - March 2026",
+    duration: "Apr 2025 - Mar 2026",
     location: "Thane",
   },
   {
-    name: "Comflex Technologies",
-    post: "Software Developer Intern",
-    duration: "April 2024 - June 2024",
+    name: "Comflex Tech",
+    post: "Internship Trainee",
+    duration: "Apr 2024 - Jun 2024",
     location: "Thane",
   },
   {
-    name: "Quantum learnings",
-    post: "cyberSecurity Intern & Training",
-    duration: "April 2024 - June 2024",
-    location: "Remote",
-  },
-  {
-    name: "Pillai University",
-    post: "Student",
-    duration: "June 2022 - March 2025",
+    name: "Pillai College of Arts, Commerce & Science",
+    post: "B.Sc. Computer Science (CGPA: 9.07/10)",
+    duration: "2022 - 2025",
     location: "Panvel",
   },
 ];

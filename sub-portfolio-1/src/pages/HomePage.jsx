@@ -233,8 +233,8 @@ export default function HomePage() {
         <div className="secondary-content">
           <SocialIcons />
           <div className="web-designer-container">
-            <div className="web-designer">// Web Designer</div>
-            <div className="art-container">Art Director</div>
+            <div className="web-designer">// Full-Stack Developer</div>
+            <div className="art-container">UI/UX &amp; AI</div>
           </div>
         </div>
         <img

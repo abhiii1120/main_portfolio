@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { usePageTransition } from "../context/usePageTransition";
+import { useTheme } from "../context/ThemeContext";
 
 export default function Navbar() {
   const navRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const { navigateWithTransition } = usePageTransition();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -87,12 +89,27 @@ export default function Navbar() {
             </a>
             <div className="line"></div>
           </div>
-          <i
-            className="ri-menu-line"
-            onClick={() => setMenuOpen(true)}
-            role="button"
-            aria-label="Open navigation menu"
-          ></i>
+          <div className="navbar-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            >
+              <i
+                className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"}
+                aria-hidden="true"
+              ></i>
+              <span>{theme === "dark" ? "Light" : "Dark"}</span>
+            </button>
+            <i
+              className="ri-menu-line"
+              onClick={() => setMenuOpen(true)}
+              role="button"
+              aria-label="Open navigation menu"
+            ></i>
+          </div>
         </nav>
       </div>
 
@@ -121,6 +138,18 @@ export default function Navbar() {
           <a href="/contacts" onClick={(e) => handleNavClick(e, "/contacts")}>
             Contact
           </a>
+          <button
+            type="button"
+            className="mobile-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            <i
+              className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"}
+              aria-hidden="true"
+            ></i>
+            <span>{theme === "dark" ? "Light Theme" : "Dark Theme"}</span>
+          </button>
         </div>
       )}
     </>

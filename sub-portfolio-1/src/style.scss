@@ -46,10 +46,20 @@
 
 :root {
   --primary-text-color: #f05038;
-  --secondary-text-color: white;
+  --secondary-text-color: #ffffff;
   --ternery-text-color: #a7a0a0d1;
   --primary-background-color: #121111;
+  --surface-color: #1a1919;
   --line-color: #403b3b;
+}
+
+:root[data-theme="light"] {
+  --primary-text-color: #f05038;
+  --secondary-text-color: #141414;
+  --ternery-text-color: #5c5a54;
+  --primary-background-color: #f4f3ef;
+  --surface-color: #e6e4de;
+  --line-color: #d8d5cd;
 }
 
 * {
@@ -136,6 +146,37 @@ body,
   nav {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+  }
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: black;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    i {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    &:hover {
+      color: var(--primary-text-color);
+      border-color: var(--primary-text-color);
+    }
   }
 }
 
@@ -168,6 +209,31 @@ body,
     transition: color 0.2s ease;
     &:hover {
       color: var(--primary-text-color);
+    }
+  }
+  .mobile-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-color);
+    background: transparent;
+    color: var(--secondary-text-color);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    i {
+      font-size: 1.15rem;
+    }
+
+    &:hover {
+      color: var(--primary-text-color);
+      border-color: var(--primary-text-color);
     }
   }
 }
@@ -558,6 +624,15 @@ body,
     a {
       color: var(--secondary-text-color);
     }
+    .line {
+      background-color: var(--secondary-text-color);
+    }
+  }
+  .navbar {
+    .theme-toggle,
+    .ri-menu-line {
+      color: var(--secondary-text-color);
+    }
   }
   .main-content {
     display: flex;
@@ -684,8 +759,14 @@ body,
   gap: 4rem;
   .navbar {
     nav {
-      .hover-underline a,
+      .hover-underline a {
+        color: var(--secondary-text-color);
+      }
       .line {
+        background-color: var(--secondary-text-color);
+      }
+      .theme-toggle,
+      .ri-menu-line {
         color: var(--secondary-text-color);
       }
     }
@@ -783,81 +864,213 @@ body,
   }
 }
 
-.project-main-page {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  @include sizes(fit-content);
-  overflow: auto;
-  .bg-image {
-    position: fixed;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    img{
-      z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+.project-case-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--primary-background-color);
+  color: var(--secondary-text-color);
+
+  .navbar {
+    nav {
+      .hover-underline a {
+        color: var(--secondary-text-color);
+      }
+      .line {
+        background-color: var(--secondary-text-color);
+      }
+      .theme-toggle,
+      .ri-menu-line {
+        color: var(--secondary-text-color);
+      }
     }
   }
-  .dark-overlay {
-    height: 150vh;
+
+  .project-case-container {
     width: 100%;
+    padding: clamp(2.5rem, 4vw, 4rem) clamp(1.25rem, 2.5vw, 2.5rem) 6rem;
+  }
+
+  .project-case-topbar {
     display: flex;
-    align-items: flex-end;
-    .overlay-content {
-      display: flex;
-      padding: 5rem;
-      justify-content: center;
-      width: 100%;
-      gap: 16rem;
-      .main-text {
-        color: var(--secondary-text-color);
-        display: flex;
-        flex-direction: column;
-        font-size: 6.5rem;
-        line-height: 1;
-        letter-spacing: -2px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+
+    .all-work-link {
+      color: var(--secondary-text-color);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--primary-text-color);
+      transition: color 0.2s ease, opacity 0.2s ease;
+
+      &:hover {
+        color: var(--primary-text-color);
       }
-      .sub-text-container {
-        max-width: 800px;
+    }
+
+    .project-case-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ternery-text-color);
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .project-case-header {
+    margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+
+    .project-case-title {
+      font-size: clamp(3.75rem, 9.5vw, 9rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      color: var(--secondary-text-color);
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .project-case-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+
+      .project-case-desc {
+        max-width: 640px;
+        font-size: clamp(1.0625rem, 1.45vw, 1.35rem);
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: -0.015em;
+        color: var(--ternery-text-color);
+      }
+
+      .project-case-meta {
         display: flex;
         flex-direction: column;
-        gap: 3rem;
-        .title {
-          font-size: 1.25rem;
+        align-items: flex-end;
+        text-align: right;
+        gap: 0.25rem;
+        flex-shrink: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--ternery-text-color);
+
+        span:first-child {
           color: var(--primary-text-color);
         }
-        .sub-text {
-          color: var(--ternery-text-color);
-          font-size: 2.5rem;
-        }
       }
     }
   }
-}
 
-.project-images {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  .project-img-wrap {
-  width: 100%;
-  height: 600px;    
-  overflow: hidden;  
-
-  img {
+  .project-case-hero {
     width: 100%;
-    height: 110%;   
-    object-fit: cover;
-    display: block;
+    height: clamp(380px, 75vh, 880px);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--surface-color);
+    border: 1px solid var(--line-color);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
   }
-}
+
+  .project-case-overview {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    padding: clamp(3rem, 5vw, 4.5rem) 0;
+    border-bottom: 1px solid var(--line-color);
+
+    .overview-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-text-color);
+    }
+
+    .overview-copy {
+      max-width: 820px;
+      font-size: clamp(1.0625rem, 1.4vw, 1.3rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ternery-text-color);
+    }
+  }
+
+  .project-case-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+
+    .project-case-frame {
+      width: 100%;
+      height: clamp(340px, 72vh, 820px);
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--surface-color);
+      border: 1px solid var(--line-color);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+    }
+  }
+
+  .project-case-next {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    .next-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ternery-text-color);
+    }
+
+    .next-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--secondary-text-color);
+      text-decoration: none;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      transition: color 0.2s ease, transform 0.2s ease;
+
+      &:hover {
+        color: var(--primary-text-color);
+        transform: translateX(4px);
+      }
+    }
+  }
 }
 
 @media (max-width: 1024px) {
@@ -871,7 +1084,10 @@ body,
     .sub-menu {
       display: none;
     }
-    i {
+    .theme-toggle span {
+      display: none;
+    }
+    .ri-menu-line {
       display: block;
       font-size: 1.5rem;
       font-weight: 400;
@@ -1120,18 +1336,26 @@ body,
       }
     }
   }
- .project-main-page .dark-overlay  .overlay-content{
-    flex-direction: column;
-    gap: 2rem;
-    padding: 1rem;
-    .main-text{
-      font-size: 4rem;
+  .project-case-page {
+    .project-case-container {
+      padding-top: 2.5rem;
     }
-    .sub-text-container{
-      max-width: 100%;
-      .sub-text{
-        font-size: 2rem;
+
+    .project-case-header {
+      .project-case-intro {
+        flex-direction: column;
+        align-items: flex-start;
+
+        .project-case-meta {
+          align-items: flex-start;
+          text-align: left;
+        }
       }
+    }
+
+    .project-case-overview {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
   }
 }
@@ -1143,7 +1367,7 @@ body,
     }
   }
   .navbar {
-    i {
+    .ri-menu-line {
       display: none;
     }
   }

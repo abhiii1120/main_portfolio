@@ -131,25 +131,21 @@ export default function AboutPage() {
               alt=""
             />
             <span>
-              I&apos;m a full stack developer with a year of hands-on experience
-              building and shipping web applications. I work closely with
-              designers, product teams, and clients to turn ideas into clean,
-              functional products — from intuitive front-end interfaces to solid
-              back-end systems. I care about writing code that&apos;s
-              maintainable, scalable, and actually solves the problem at hand.
+              I&apos;m a Full-Stack Developer with 1+ year of industry experience
+              (including internship) in React and UI/UX design. I build
+              AI-powered applications with Node.js, LangChain, and AWS — turning
+              ideas into clean, scalable products from intuitive front-end
+              interfaces to solid back-end systems.
             </span>
           </div>
           <div className="sub-about-us-container">
             <div className="first-container">
-              I graduated from Pillai College of Arts, Commerce and Science in
-              2025 and have been working as a Software Developer at Comflex
-              Technologies ever since. In that year, I&apos;ve had the chance to
-              work on real products, collaborate with cross-functional teams,
-              and sharpen my skills across the full stack — from building
-              responsive interfaces to designing backend systems that hold up
-              under pressure. I&apos;m still early in my career, but I bring
-              genuine curiosity, a strong foundation, and the drive to keep
-              growing with every project I take on.
+              I graduated with a B.Sc. in Computer Science (9.07 CGPA) from
+              Pillai College of Arts, Commerce and Science in 2025 and worked as
+              a Software Developer at Comflex Tech in Thane. There, I designed
+              UI/UX in Figma for web platforms, built 20+ reusable React
+              components, and developed an import-export management portal with
+              complex multi-step forms and API integrations.
             </div>
             <div className="second-container">
               Most of my work sits at the intersection of front-end and back-end
