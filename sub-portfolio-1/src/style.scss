@@ -1349,12 +1349,13 @@ body,
 }
 
 .second-page {
-  @include sizes(100%);
+  @include sizes(100vh);
   display: flex;
   position: relative;
   background-color: #0808087e;
   justify-content: center;
   align-items: center;
+  padding: 2rem;
   .main-content {
     font-size: 4rem;
     max-width: 800px;
@@ -1372,48 +1373,83 @@ body,
   }
 }
 
-.timelines {
-  @include sizes();
-  display: flex;
-  flex-direction: column;
+.about-process-section {
+  width: 100%;
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.25rem, 2.5vw, 2.5rem);
   background-color: var(--primary-background-color);
   border-top: 1px solid var(--line-color);
-  gap: 3.5rem;
-  border-bottom: 1px solid var(--line-color);
-  padding: 0 0 3rem 0rem;
-  .title {
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    color: var(--primary-text-color);
+
+  .about-process-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
   }
-  .timeline-container {
-    .timeline {
-      display: flex;
-      font-size: 1.25rem;
-      padding: 1.25rem;
-      border-bottom: 1px solid var(--line-color);
+
+  .about-process-left {
+    .about-process-title {
+      font-size: clamp(2.75rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--secondary-text-color);
+    }
+  }
+
+  .about-process-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .about-process-lead {
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      color: var(--secondary-text-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-process-body {
+      max-width: 560px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.6;
       color: var(--ternery-text-color);
-      position: relative;
-      align-items: center;
-      gap: 2rem;
-      div {
-        flex: 1;
-        background-color: transparent;
-        z-index: 1;
-      }
-      .first-text {
-        color: var(--secondary-text-color);
-      }
-      .fourth-text {
-        flex: 0 0 80px;
-        text-align: end;
-      }
-      .orange-bg {
-        position: absolute;
-        width: 100%;
-        background-color: var(--primary-text-color);
-        left: 0;
-        z-index: 0;
+    }
+
+    .about-capabilities-grid {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--secondary-text-color);
+
+      .about-capability-cell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.9rem 1.25rem 0.9rem 0;
+        border-bottom: 1px solid var(--line-color);
+
+        &:not(:nth-child(3n + 1)) {
+          padding-left: 1.25rem;
+        }
+
+        .capability-name {
+          font-size: 0.84rem;
+          font-weight: 600;
+          color: var(--secondary-text-color);
+        }
+
+        .capability-count {
+          font-family:
+            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+            "Liberation Mono", "Courier New", monospace;
+          font-size: 0.75rem;
+          font-weight: 400;
+          color: var(--ternery-text-color);
+        }
       }
     }
   }
@@ -2255,15 +2291,50 @@ body,
       }
     }
   }
-  .timelines {
-    .timeline-container {
-      .timeline {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-        justify-content: center;
-        .fourth-text {
-          flex: 0;
+  .second-page {
+  @include sizes(100vh);
+  display: flex;
+  position: relative;
+  background-color: #0808087e;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  .main-content {
+    font-size: 4rem;
+    max-width: 800px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    @include sizes();
+  }
+  img {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+    z-index: -1;
+  }
+}
+
+.about-process-section {
+    .about-process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-process-right {
+      .about-capabilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        .about-capability-cell {
+          padding: 0.85rem 0.75rem 0.85rem 0;
+
+          &:not(:nth-child(3n + 1)) {
+            padding-left: 0;
+          }
+
+          &:nth-child(even) {
+            padding-left: 0.75rem;
+          }
         }
       }
     }

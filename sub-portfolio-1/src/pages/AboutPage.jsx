@@ -5,10 +5,19 @@ import SplitType from "split-type";
 import Navbar from "../components/Navbar";
 import AnimatedButton from "../components/AnimatedButton";
 import Footer from "../components/Footer";
-import { experienceData } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const capabilities = [
+  { name: "React.js", count: "14" },
+  { name: "Next.js", count: "06" },
+  { name: "TypeScript", count: "10" },
+  { name: "Node.js & Express", count: "08" },
+  { name: "LangChain & AI", count: "05" },
+  { name: "AWS & Docker", count: "04" },
+  { name: "Figma UI/UX", count: "12" },
+];
 
 export default function AboutPage() {
   const pageRef = useRef(null);
@@ -18,7 +27,6 @@ export default function AboutPage() {
     const splitInstances = [];
 
     const ctx = gsap.context(() => {
-      // Intro char split
       const mainText = new SplitType(".about-us-info span", {
         types: "chars",
         tagName: "char",
@@ -26,7 +34,6 @@ export default function AboutPage() {
       splitInstances.push(mainText);
       gsap.set(".char", { display: "inline" });
 
-      // Entrance animation
       const t1 = gsap.timeline();
       t1.from(
         ".about-us-info, .first-container, .second-container, .third-container",
@@ -68,50 +75,6 @@ export default function AboutPage() {
         { color: "#222" },
         { color: "#f05038", stagger: 1.25, duration: 1 },
       );
-
-      // Experience timeline hover animations
-      const timelines = pageRef.current.querySelectorAll(".timeline");
-      const listeners = [];
-
-      timelines.forEach((elem) => {
-        const bg = elem.querySelector(".orange-bg");
-        const divs = elem.querySelectorAll("div");
-
-        const onEnter = () => {
-          gsap.to(bg, {
-            height: "100%",
-            duration: 0.2,
-            ease: "power3.out",
-          });
-          gsap.to(divs, {
-            color: "#fff",
-            duration: 0,
-          });
-        };
-
-        const onLeave = () => {
-          gsap.to(bg, {
-            height: "0%",
-            duration: 0.2,
-            ease: "power3.out",
-          });
-          gsap.to(divs, {
-            color: "",
-            duration: 0,
-          });
-        };
-
-        elem.addEventListener("mouseenter", onEnter);
-        elem.addEventListener("mouseleave", onLeave);
-        listeners.push({ elem, onEnter, onLeave });
-      });
-
-      return () => {
-        listeners.forEach(({ elem, onEnter, onLeave }) => {
-          elem.removeEventListener("mouseenter", onEnter);
-          elem.removeEventListener("mouseleave", onLeave);
-        });
-      };
     }, pageRef);
 
     return () => {
@@ -181,18 +144,43 @@ export default function AboutPage() {
         />
       </section>
 
-      <section className="timelines">
-        <div className="title">// Experience &amp; Education</div>
-        <div className="timeline-container">
-          {experienceData.map((item, idx) => (
-            <div className="timeline" key={`${item.name}-${idx}`}>
-              <div className="first-text">{item.post}</div>
-              <div className="second-text">{item.name}</div>
-              <div className="third-text">{item.duration}</div>
-              <div className="fourth-text">{item.location}</div>
-              <div className="orange-bg"></div>
+      <section className="about-process-section">
+        <div className="about-process-grid">
+          <div className="about-process-left">
+            <h2 className="about-process-title">
+              One person,
+              <br />
+              start to finish
+            </h2>
+          </div>
+
+          <div className="about-process-right">
+            <p className="about-process-lead">
+              I work with founders, studios, and ambitious teams across the
+              globe, taking each product from the first conversation to launch
+              and beyond.
+            </p>
+            <p className="about-process-body">
+              Every project starts with clear goals, your audience, and product
+              architecture—set down before a single pixel or line of code moves.
+              Then I design every layout mobile-first in Figma and build it with
+              React, Next.js, Node.js, and modern cloud infrastructure.
+            </p>
+            <p className="about-process-body">
+              After launch I stay on for performance tuning, AI integrations,
+              and technical support so the product keeps up as your business
+              grows.
+            </p>
+
+            <div className="about-capabilities-grid">
+              {capabilities.map((item) => (
+                <div className="about-capability-cell" key={item.name}>
+                  <span className="capability-name">{item.name}</span>
+                  <span className="capability-count">{item.count}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
