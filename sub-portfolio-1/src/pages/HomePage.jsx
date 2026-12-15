@@ -4,10 +4,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import Navbar from "../components/Navbar";
 import SocialIcons from "../components/SocialIcons";
-import AnimatedButton from "../components/AnimatedButton";
 import Footer from "../components/Footer";
+import ImageTrail from "../components/ImageTrail";
 import { projectsData, testimonialsData } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
+import { useTheme } from "../context/ThemeContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +20,23 @@ export default function HomePage() {
   const hasClickedTestimonialRef = useRef(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
-  const { navigateWithTransition, scrollToSection } = usePageTransition();
+  const { navigateWithTransition } = usePageTransition();
+  const { theme } = useTheme();
+
+  const trailImages = projectsData
+    .flatMap((p) => [p.backgroundImage, p.img, ...(p.images || []).slice(0, 2)])
+    .filter(Boolean)
+    .slice(0, 10);
+
+  const stackPills = [
+    { label: "React", icon: "ri-reactjs-line" },
+    { label: "Next.js", icon: "ri-nextjs-line" },
+    { label: "TypeScript", icon: "ri-code-s-slash-line" },
+    { label: "Node.js", icon: "ri-nodejs-line" },
+    { label: "LangChain & AI", icon: "ri-sparkling-line" },
+    { label: "AWS Cloud", icon: "ri-cloud-line" },
+    { label: "UI/UX & GSAP", icon: "ri-layout-masonry-line" },
+  ];
 
   useEffect(() => {
     const splitInstances = [];
@@ -52,57 +69,6 @@ export default function HomePage() {
         ease: "none",
         repeat: -1,
       });
-
-      // Intro text reveal
-      const whiteText = new SplitType(".white-text", {
-        types: "chars",
-        tagName: "span",
-      });
-      const whiteText2 = new SplitType(".white-text2", {
-        types: "chars",
-        tagName: "span",
-      });
-      const orangeText = new SplitType(".orange-text", {
-        types: "chars",
-        tagName: "span",
-      });
-      splitInstances.push(whiteText, whiteText2, orangeText);
-
-      gsap.set(".reveal-text-container .char", { display: "inline" });
-
-      const t2 = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".reveal-text-container",
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1,
-        },
-      });
-
-      t2.fromTo(
-        whiteText.chars,
-        { color: "#222" },
-        { color: "#ffffff", stagger: 1.25, duration: 1 },
-      )
-        .fromTo(
-          orangeText.chars,
-          { color: "#222" },
-          { color: "#f05038", stagger: 1.25, duration: 1 },
-        )
-        .fromTo(
-          whiteText2.chars,
-          { color: "#222" },
-          { color: "#ffffff", stagger: 1.25, duration: 1 },
-        )
-        .from(
-          ".secondary-text, .intro .button-container",
-          {
-            opacity: 0,
-            duration: 1,
-            ease: "slow(0.7,0.7,false)",
-          },
-          "<-=1",
-        );
 
       // Pinned & scaled projects stack
       const projects = pageRef.current.querySelectorAll(".project");
@@ -164,6 +130,52 @@ export default function HomePage() {
     };
   }, []);
 
+  // Theme-aware intro scroll reveal
+  useEffect(() => {
+    const splitInstances = [];
+    const ctx = gsap.context(() => {
+      const primaryText = new SplitType(".intro-primary-text", {
+        types: "chars",
+        tagName: "span",
+      });
+      const mutedText = new SplitType(".intro-muted-text", {
+        types: "chars",
+        tagName: "span",
+      });
+      splitInstances.push(primaryText, mutedText);
+
+      gsap.set(".reveal-text-container .char", { display: "inline" });
+
+      const startColor = theme === "light" ? "#dad7cf" : "#2a2827";
+      const primaryEnd = theme === "light" ? "#141414" : "#ffffff";
+      const mutedEnd = theme === "light" ? "#746e64" : "#f05038";
+
+      const t2 = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".reveal-text-container",
+          start: "top 75%",
+          end: "bottom 40%",
+          scrub: 1,
+        },
+      });
+
+      t2.fromTo(
+        primaryText.chars,
+        { color: startColor },
+        { color: primaryEnd, stagger: 0.8, duration: 1 },
+      ).fromTo(
+        mutedText.chars,
+        { color: startColor },
+        { color: mutedEnd, stagger: 0.8, duration: 1 },
+      );
+    }, pageRef);
+
+    return () => {
+      ctx.revert();
+      splitInstances.forEach((instance) => instance.revert());
+    };
+  }, [theme]);
+
   // Testimonials text reveal (scroll-triggered initially, immediate color when switched)
   useEffect(() => {
     const container = testimonialTextRef.current;
@@ -201,13 +213,16 @@ export default function HomePage() {
         },
       });
 
+      const startColor = theme === "light" ? "#dad7cf" : "#222";
+      const whiteEnd = theme === "light" ? "#141414" : "#ffffff";
+
       t3.fromTo(
         tWhite.chars,
-        { color: "#222" },
-        { color: "#ffffff", stagger: 1.25, duration: 1 },
+        { color: startColor },
+        { color: whiteEnd, stagger: 1.25, duration: 1 },
       ).fromTo(
         tOrange.chars,
-        { color: "#222" },
+        { color: startColor },
         { color: "#f05038", stagger: 1.25, duration: 1 },
       );
     }, container);
@@ -216,7 +231,7 @@ export default function HomePage() {
       ctx.revert();
       splitInstances.forEach((instance) => instance.revert());
     };
-  }, [activeTestimonial]);
+  }, [activeTestimonial, theme]);
 
   const currentTestimonial = testimonialsData[activeTestimonial];
 
@@ -250,34 +265,78 @@ export default function HomePage() {
       </section>
 
       <section className="intro">
-        <div className="intro-title">// Intro</div>
-        <div className="content">
-          <div className="main-content">
-            <div className="upper-main-content reveal-text-container">
-              <span className="reveal-text white-text">I&apos;m a versatile</span>{" "}
-              <span className="reveal-text orange-text">
-                designer who partners with founders to turn ideas into real
-                products.
-              </span>{" "}
-              <span className="reveal-text white-text2">
-                I focus on clear interfaces, sharp decisions, and fast
-                execution.
+        <ImageTrail
+          items={trailImages}
+          className="intro-image-trail"
+          size={200}
+          threshold={80}
+          appearScale={0.1}
+          zoom={1}
+          flash={0}
+          radius={15}
+          lifetime={0.6}
+          exitScale={1}
+          drift={0.8}
+          rotation={0}
+          sizeVariance={0}
+          alignToMotion
+          stack={0}
+          tilt={0}
+        />
+
+        <div className="intro-inner">
+          <div className="intro-headline reveal-text-container">
+            <span className="reveal-text intro-primary-text">
+              I&apos;m Abhinay.{" "}
+            </span>
+            <span className="reveal-text intro-muted-text">
+              A website is the first meeting with most of your customers. I make
+              sure it goes well.
+            </span>
+          </div>
+
+          <div className="intro-tech-pills">
+            {stackPills.map((pill) => (
+              <span className="intro-pill" key={pill.label}>
+                <i className={pill.icon} aria-hidden="true"></i>
+                <span>{pill.label}</span>
               </span>
+            ))}
+          </div>
+
+          <div className="intro-columns">
+            <div className="intro-col">
+              <h3 className="intro-col-title">What I do</h3>
+              <p className="intro-col-copy">
+                Websites and full-stack AI applications designed from a blank
+                page and built with React, Next.js, Node.js, and modern cloud
+                infrastructure.
+              </p>
             </div>
-            <div className="secondary-container">
-              <div className="empty-div"></div>
-              <div className="main-data">
-                <div className="secondary-text">
-                  Bringing your vision to life quickly and efficiently—whether
-                  it&apos;s branding, apps, or websites—I&apos;ve got it
-                  covered, delivering smooth and effective solutions from start
-                  to finish.
-                </div>
-                <AnimatedButton
-                  label="See my Work"
-                  onClick={() => scrollToSection("#projects")}
-                />
-              </div>
+            <div className="intro-col">
+              <h3 className="intro-col-title">Who it&apos;s for</h3>
+              <p className="intro-col-copy">
+                Founders, studios, and ambitious teams who want a fast,
+                memorable product whose design and engineering finally match
+                their vision.
+              </p>
+            </div>
+            <div className="intro-col">
+              <h3 className="intro-col-title">What you get</h3>
+              <p className="intro-col-copy">
+                A site that loads fast, reads clearly on every screen, and
+                launches ready to scale.{" "}
+                <a
+                  href="/about"
+                  className="intro-about-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateWithTransition("/about");
+                  }}
+                >
+                  About me
+                </a>
+              </p>
             </div>
           </div>
         </div>

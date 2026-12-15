@@ -512,49 +512,116 @@ body,
 }
 
 .intro {
-  @include sizes($height: fit-content);
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
   display: flex;
-  flex-direction: column;
-  padding-bottom: 8rem;
+  align-items: center;
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 2.5vw, 2.5rem)
+    clamp(4rem, 7vw, 6.5rem);
   background-color: var(--primary-background-color);
-  .intro-title {
-    padding: 0.75rem 1.5rem;
-    color: var(--primary-text-color);
+  overflow: hidden;
+
+  .intro-image-trail {
+    position: absolute !important;
+    inset: 0;
+    z-index: 1 !important;
+    overflow: hidden;
   }
-  .content {
+
+  .intro-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .intro-headline {
+    font-size: clamp(2.5rem, 6vw, 5.75rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    max-width: 1280px;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .intro-tech-pills {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    .main-content {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+    pointer-events: none;
+
+    .intro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background-color: var(--nav-pill-bg);
+      border: 1px solid var(--line-color);
+      color: var(--secondary-text-color);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+
+      i {
+        font-size: 1rem;
+        color: var(--primary-text-color);
+      }
+    }
+  }
+
+  .intro-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-color);
+    pointer-events: none;
+
+    .intro-col {
+      padding: 1.75rem 2rem 1.75rem 0;
+      border-right: 1px solid var(--line-color);
       display: flex;
       flex-direction: column;
-      gap: 4rem;
-      max-width: 1200px;
-      .upper-main-content {
-        font-size: 3.75rem;
-        color: var(--secondary-text-color);
-        padding: 7.5rem 0 0;
-        font-weight: 800;
-        .white-text {
-          padding-left: 12rem;
-        }
+      gap: 0.75rem;
+
+      &:not(:first-child) {
+        padding-left: 2rem;
       }
-      .secondary-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 3rem;
-        .main-data {
-          display: flex;
-          flex-direction: column;
-          gap: 3.75rem;
-          .secondary-text {
-            height: 100%;
-            max-width: 490px;
-            color: var(--ternery-text-color);
-            font-size: 1.1rem;
-            font-weight: 400;
-            letter-spacing: 0.1px;
-          }
+
+      &:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .intro-col-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--secondary-text-color);
+      }
+
+      .intro-col-copy {
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.55;
+        color: var(--ternery-text-color);
+        max-width: 360px;
+      }
+
+      .intro-about-link {
+        pointer-events: auto;
+        color: var(--secondary-text-color);
+        text-decoration: none;
+        font-weight: 600;
+        padding-bottom: 0.1rem;
+        border-bottom: 1px solid var(--secondary-text-color);
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease;
+
+        &:hover {
+          color: var(--primary-text-color);
+          border-color: var(--primary-text-color);
         }
       }
     }
@@ -1647,21 +1714,23 @@ body,
     display: none;
   }
   .intro {
-    padding-bottom: 1rem;
-    .content {
-      .main-content {
-        gap: 1rem;
-        .upper-main-content {
-          padding: 1rem;
-          font-size: 1.75rem;
-          .white-text {
-            padding-left: 3rem;
-          }
+    min-height: auto;
+    padding: 4rem 1.25rem;
+
+    .intro-columns {
+      grid-template-columns: 1fr;
+
+      .intro-col {
+        padding: 1.25rem 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line-color);
+
+        &:not(:first-child) {
+          padding-left: 0;
         }
-        .secondary-container {
-          padding: 1rem;
-          display: flex;
-          gap: 0;
+
+        &:last-child {
+          border-bottom: none;
         }
       }
     }
