@@ -1555,6 +1555,78 @@ body,
   }
 }
 
+.about-principles-section {
+  width: 100%;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 2.5vw, 2.5rem)
+    clamp(5rem, 8vw, 7.5rem);
+  background-color: var(--primary-background-color);
+  border-top: 1px solid var(--line-color);
+
+  .principles-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+
+    .principles-heading {
+      font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--secondary-text-color);
+    }
+
+    .principles-subtitle {
+      max-width: 280px;
+      text-align: right;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ternery-text-color);
+    }
+  }
+
+  .principles-list {
+    border-top: 1px solid var(--secondary-text-color);
+
+    .principle-row {
+      display: grid;
+      grid-template-columns: 0.35fr 1.15fr 0.65fr;
+      gap: 2rem;
+      align-items: center;
+      padding: clamp(1.75rem, 3.25vw, 2.75rem) 0;
+      border-bottom: 1px solid var(--line-color);
+
+      .principle-index {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 0.78rem;
+        font-weight: 400;
+        color: var(--ternery-text-color);
+      }
+
+      .principle-title {
+        font-size: clamp(1.5rem, 2.85vw, 2.65rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--secondary-text-color);
+      }
+
+      .principle-desc {
+        justify-self: end;
+        max-width: 300px;
+        font-size: 0.84rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--ternery-text-color);
+      }
+    }
+  }
+}
+
 .project-case-page {
   min-height: 100vh;
   width: 100%;
@@ -2339,6 +2411,28 @@ body,
       }
     }
   }
+  .about-principles-section {
+    .principles-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .principles-subtitle {
+        text-align: left;
+      }
+    }
+
+    .principles-list {
+      .principle-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+
+        .principle-desc {
+          justify-self: start;
+          max-width: 100%;
+        }
+      }
+    }
+  }
   .reach-out {
     height: fit-content;
     gap: 1rem;
@@ -2382,7 +2476,79 @@ body,
       }
     }
   }
-  .project-case-page {
+  .about-principles-section {
+  width: 100%;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 2.5vw, 2.5rem)
+    clamp(5rem, 8vw, 7.5rem);
+  background-color: var(--primary-background-color);
+  border-top: 1px solid var(--line-color);
+
+  .principles-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+
+    .principles-heading {
+      font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--secondary-text-color);
+    }
+
+    .principles-subtitle {
+      max-width: 280px;
+      text-align: right;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ternery-text-color);
+    }
+  }
+
+  .principles-list {
+    border-top: 1px solid var(--secondary-text-color);
+
+    .principle-row {
+      display: grid;
+      grid-template-columns: 0.35fr 1.15fr 0.65fr;
+      gap: 2rem;
+      align-items: center;
+      padding: clamp(1.75rem, 3.25vw, 2.75rem) 0;
+      border-bottom: 1px solid var(--line-color);
+
+      .principle-index {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 0.78rem;
+        font-weight: 400;
+        color: var(--ternery-text-color);
+      }
+
+      .principle-title {
+        font-size: clamp(1.5rem, 2.85vw, 2.65rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--secondary-text-color);
+      }
+
+      .principle-desc {
+        justify-self: end;
+        max-width: 300px;
+        font-size: 0.84rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--ternery-text-color);
+      }
+    }
+  }
+}
+
+.project-case-page {
     .project-case-container {
       padding-top: 5.5rem;
     }

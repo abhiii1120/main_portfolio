@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import AnimatedButton from "../components/AnimatedButton";
 import Footer from "../components/Footer";
 import { usePageTransition } from "../context/usePageTransition";
+import { useTheme } from "../context/ThemeContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,9 +20,33 @@ const capabilities = [
   { name: "Figma UI/UX", count: "12" },
 ];
 
+const principles = [
+  {
+    index: "01 / 04",
+    title: "Clarity. Every decision brings focus.",
+    desc: "Layouts, words and motion that point visitors to what they came for.",
+  },
+  {
+    index: "02 / 04",
+    title: "Precision. From layout to motion.",
+    desc: "Spacing, type and timing checked on every screen size before launch.",
+  },
+  {
+    index: "03 / 04",
+    title: "Purpose. Each choice supports a goal.",
+    desc: "Every page is planned around what the business needs a visitor to do.",
+  },
+  {
+    index: "04 / 04",
+    title: "Performance. Fast, fluid, reliable.",
+    desc: "A design is complete only when it works as beautifully as it looks.",
+  },
+];
+
 export default function AboutPage() {
   const pageRef = useRef(null);
   const { navigateWithTransition } = usePageTransition();
+  const { theme } = useTheme();
 
   useEffect(() => {
     const splitInstances = [];
@@ -82,6 +107,52 @@ export default function AboutPage() {
       splitInstances.forEach((instance) => instance.revert());
     };
   }, []);
+
+  // Theme-aware scroll reveal for "What I hold to"
+  useEffect(() => {
+    const splitInstances = [];
+    const ctx = gsap.context(() => {
+      const startColor = theme === "light" ? "#dad7cf" : "#2a2827";
+      const endColor = theme === "light" ? "#141414" : "#ffffff";
+      const rows = pageRef.current.querySelectorAll(".principle-row");
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".principles-list",
+          start: "top 75%",
+          end: "bottom 55%",
+          scrub: 1,
+        },
+      });
+
+      rows.forEach((row) => {
+        const titleEl = row.querySelector(".principle-title");
+        const descEl = row.querySelector(".principle-desc");
+        const split = new SplitType(titleEl, {
+          types: "chars",
+          tagName: "span",
+        });
+        splitInstances.push(split);
+        gsap.set(titleEl.querySelectorAll(".char"), { display: "inline" });
+
+        tl.fromTo(
+          split.chars,
+          { color: startColor },
+          { color: endColor, stagger: 0.08, duration: 0.8 },
+        ).fromTo(
+          descEl,
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.45 },
+          "<+=0.2",
+        );
+      });
+    }, pageRef);
+
+    return () => {
+      ctx.revert();
+      splitInstances.forEach((instance) => instance.revert());
+    };
+  }, [theme]);
 
   return (
     <div ref={pageRef} style={{ height: "100%", width: "100%" }}>
@@ -181,6 +252,25 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="about-principles-section">
+        <div className="principles-header">
+          <h2 className="principles-heading">What I hold to</h2>
+          <p className="principles-subtitle">
+            Four things every project has to get right before it goes live.
+          </p>
+        </div>
+
+        <div className="principles-list">
+          {principles.map((item) => (
+            <div className="principle-row" key={item.index}>
+              <span className="principle-index">{item.index}</span>
+              <h3 className="principle-title">{item.title}</h3>
+              <p className="principle-desc">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
