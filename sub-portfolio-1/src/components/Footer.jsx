@@ -1,5 +1,6 @@
 import { usePageTransition } from "../context/usePageTransition";
 import { projectsData } from "../data/portfolioData";
+import PillButton from "./PillButton";
 
 export default function Footer() {
   const { navigateWithTransition } = usePageTransition();
@@ -26,16 +27,12 @@ export default function Footer() {
             <br />
             SOMETHING GREAT
           </h2>
-          <a
+          <PillButton
+            label="Start a project"
             href="/contacts"
             className="footer-pin-cta"
             onClick={(e) => handleLinkClick(e, "/contacts")}
-          >
-            <span className="footer-pin-cta-pill">Start a project</span>
-            <span className="footer-pin-cta-circle" aria-hidden="true">
-              <i className="ri-arrow-right-line"></i>
-            </span>
-          </a>
+          />
         </div>
       </div>
 

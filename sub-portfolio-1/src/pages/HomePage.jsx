@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import SocialIcons from "../components/SocialIcons";
 import Footer from "../components/Footer";
 import ImageTrail from "../components/ImageTrail";
+import PillButton from "../components/PillButton";
 import { projectsData } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
 import { useTheme } from "../context/ThemeContext";
@@ -342,12 +343,7 @@ export default function HomePage() {
                         <span className="project-stat-label">{statLabel}</span>
                       </div>
 
-                      <span className="project-view-btn">
-                        <span>View case study</span>
-                        <span className="project-view-circle" aria-hidden="true">
-                          <i className="ri-arrow-right-line"></i>
-                        </span>
-                      </span>
+                      <PillButton label="View case study" as="span" />
                     </div>
                   </div>
 
@@ -384,16 +380,11 @@ export default function HomePage() {
 
             <div className="resume-card-footer">
               <div className="resume-card-actions">
-                <a
+                <PillButton
+                  label="Download CV"
                   href="/Abhinay_Mhatre_Resume.pdf"
                   download="Abhinay_Mhatre_Resume.pdf"
-                  className="resume-download-btn"
-                >
-                  <span>Download CV</span>
-                  <span className="resume-download-circle" aria-hidden="true">
-                    <i className="ri-arrow-right-line"></i>
-                  </span>
-                </a>
+                />
                 <a
                   href="/Abhinay_Mhatre_Resume.pdf"
                   target="_blank"

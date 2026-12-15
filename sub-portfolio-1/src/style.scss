@@ -149,6 +149,65 @@ body,
   }
 }
 
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.3rem 0.3rem 0.3rem 1.05rem;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--primary-text-color);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  .pill-cta-circle {
+    position: relative;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--primary-text-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .pill-cta-arrow {
+    position: absolute;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pill-cta-arrow-out {
+    transform: translateX(0);
+  }
+
+  .pill-cta-arrow-in {
+    transform: translateX(-140%);
+  }
+
+  &:hover {
+    opacity: 0.94;
+
+    .pill-cta-arrow-out {
+      transform: translateX(140%);
+    }
+
+    .pill-cta-arrow-in {
+      transform: translateX(0);
+    }
+  }
+}
+
 .site-navbar {
   display: contents;
 
@@ -308,44 +367,6 @@ body,
       &:hover {
         color: var(--primary-text-color);
         border-color: var(--primary-text-color);
-      }
-    }
-
-    .nav-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.3rem 0.3rem 0.3rem 1.05rem;
-      border-radius: 999px;
-      background-color: var(--primary-text-color);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition:
-        opacity 0.2s ease,
-        transform 0.2s ease;
-
-      .nav-cta-circle {
-        width: 1.85rem;
-        height: 1.85rem;
-        border-radius: 50%;
-        background-color: #ffffff;
-        color: var(--primary-text-color);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.95rem;
-        transition: transform 0.2s ease;
-      }
-
-      &:hover {
-        opacity: 0.94;
-
-        .nav-cta-circle {
-          transform: translateX(2px);
-        }
       }
     }
 
@@ -822,33 +843,6 @@ body,
             color: var(--ternery-text-color);
           }
         }
-
-        .project-view-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.65rem;
-          padding: 0.35rem 0.35rem 0.35rem 1.05rem;
-          border-radius: 999px;
-          background-color: var(--primary-text-color);
-          color: #ffffff;
-          font-size: 0.8125rem;
-          font-weight: 600;
-          white-space: nowrap;
-          transition: opacity 0.2s ease;
-
-          .project-view-circle {
-            width: 1.85rem;
-            height: 1.85rem;
-            border-radius: 50%;
-            background-color: #ffffff;
-            color: var(--primary-text-color);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease;
-          }
-        }
       }
     }
 
@@ -869,8 +863,12 @@ body,
     }
 
     &:hover {
-      .project-view-circle {
-        transform: translateX(2px);
+      .pill-cta-arrow-out {
+        transform: translateX(140%);
+      }
+
+      .pill-cta-arrow-in {
+        transform: translateX(0);
       }
     }
   }
@@ -966,41 +964,6 @@ body,
         align-items: center;
         flex-wrap: wrap;
         gap: 1.25rem;
-
-        .resume-download-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.65rem;
-          padding: 0.35rem 0.35rem 0.35rem 1.15rem;
-          border-radius: 999px;
-          background-color: var(--primary-text-color);
-          color: #ffffff;
-          text-decoration: none;
-          font-size: 0.8125rem;
-          font-weight: 600;
-          transition: opacity 0.2s ease;
-
-          .resume-download-circle {
-            width: 1.85rem;
-            height: 1.85rem;
-            border-radius: 50%;
-            background-color: #ffffff;
-            color: var(--primary-text-color);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease;
-          }
-
-          &:hover {
-            opacity: 0.92;
-
-            .resume-download-circle {
-              transform: translateX(2px);
-            }
-          }
-        }
 
         .resume-browser-link {
           color: var(--primary-background-color);
@@ -1178,46 +1141,7 @@ body,
       }
 
       .footer-pin-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
         margin-top: 0.5rem;
-        text-decoration: none;
-
-        .footer-pin-cta-pill {
-          padding: 0.7rem 1.4rem;
-          border-radius: 999px;
-          background-color: #f4f3ef;
-          color: #141414;
-          font-size: 0.8125rem;
-          font-weight: 600;
-          transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .footer-pin-cta-circle {
-          width: 2.5rem;
-          height: 2.5rem;
-          border-radius: 50%;
-          background-color: #24211e;
-          color: #f4f3ef;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 0.95rem;
-          transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        &:hover {
-          .footer-pin-cta-pill {
-            background-color: var(--primary-text-color);
-            color: #ffffff;
-          }
-
-          .footer-pin-cta-circle {
-            background-color: var(--primary-text-color);
-            transform: translateX(3px);
-          }
-        }
       }
     }
   }
@@ -2173,7 +2097,7 @@ body,
   .site-navbar {
     .site-navbar-right {
       .nav-pill,
-      .nav-cta-btn {
+      .pill-cta {
         display: none;
       }
       .mobile-menu-trigger {

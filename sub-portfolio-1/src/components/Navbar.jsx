@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { usePageTransition } from "../context/usePageTransition";
 import { useTheme } from "../context/ThemeContext";
+import PillButton from "./PillButton";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -106,16 +107,11 @@ export default function Navbar() {
               ></i>
             </button>
 
-            <a
+            <PillButton
+              label="Start a project"
               href="/contacts"
-              className="nav-cta-btn"
               onClick={(e) => handleNavClick(e, "/contacts")}
-            >
-              <span>Start a project</span>
-              <span className="nav-cta-circle" aria-hidden="true">
-                <i className="ri-arrow-right-line"></i>
-              </span>
-            </a>
+            />
 
             <button
               type="button"
