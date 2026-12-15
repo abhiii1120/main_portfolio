@@ -1458,15 +1458,16 @@ body,
 .reach-out {
   display: flex;
   flex-direction: column;
-  @include sizes(100%);
+  @include sizes(100vh,100%);
   background-color: var(--primary-background-color);
   gap: 4rem;
-  padding-top: 5.25rem;
+  // padding-top: 5.25rem;
   .main-section {
     display: flex;
     @include sizes();
     padding: 2rem;
     gap: 12rem;
+    padding-top: 5.25rem;
     .first-container {
       font-size: 7.5rem;
       font-weight: 700;
