@@ -109,8 +109,8 @@ export default function Navbar() {
 
             <PillButton
               label="Start a project"
-              href="/contacts"
-              onClick={(e) => handleNavClick(e, "/contacts")}
+              href="/start-project"
+              onClick={(e) => handleNavClick(e, "/start-project")}
             />
 
             <button

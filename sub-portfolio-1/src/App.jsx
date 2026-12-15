@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ContactsPage from "./pages/ContactsPage";
 import ProjectsPage from "./pages/ProjectsPage";
+import StartProjectPage from "./pages/StartProjectPage";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/about.html" element={<Navigate to="/about" replace />} />
             <Route path="/contacts" element={<ContactsPage />} />
+            <Route path="/start-project" element={<StartProjectPage />} />
             <Route
               path="/contacts.html"
               element={<Navigate to="/contacts" replace />}

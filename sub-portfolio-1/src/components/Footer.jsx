@@ -29,9 +29,9 @@ export default function Footer() {
           </h2>
           <PillButton
             label="Start a project"
-            href="/contacts"
+            href="/start-project"
             className="footer-pin-cta"
-            onClick={(e) => handleLinkClick(e, "/contacts")}
+            onClick={(e) => handleLinkClick(e, "/start-project")}
           />
         </div>
       </div>
