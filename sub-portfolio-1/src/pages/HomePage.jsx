@@ -14,8 +14,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function HomePage() {
   const pageRef = useRef(null);
-  const projectsSectionRef = useRef(null);
-  const followerRef = useRef(null);
   const testimonialTextRef = useRef(null);
   const hasClickedTestimonialRef = useRef(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -88,38 +86,10 @@ export default function HomePage() {
         });
       });
 
-      // Mouse follower in projects section
-      const projectsEl = projectsSectionRef.current;
-      const followerEl = followerRef.current;
-
-      const onMouseMove = (dets) => {
-        gsap.to(followerEl, {
-          x: dets.clientX - 20,
-          y: dets.clientY - 40,
-          duration: 0.25,
-          ease: "power2.out",
-          opacity: 1,
-          height: "80px",
-          width: "80px",
-        });
-      };
-
-      const onMouseLeave = () => {
-        gsap.to(followerEl, {
-          opacity: 0,
-          duration: 0.3,
-        });
-      };
-
-      projectsEl.addEventListener("mousemove", onMouseMove);
-      projectsEl.addEventListener("mouseleave", onMouseLeave);
-
       const onResize = () => ScrollTrigger.refresh();
       window.addEventListener("resize", onResize);
 
       return () => {
-        projectsEl.removeEventListener("mousemove", onMouseMove);
-        projectsEl.removeEventListener("mouseleave", onMouseLeave);
         window.removeEventListener("resize", onResize);
       };
     }, pageRef);
@@ -344,37 +314,103 @@ export default function HomePage() {
 
       <section className="services"></section>
 
-      <section className="projects" id="projects" ref={projectsSectionRef}>
-        <div className="project-title">// Projects</div>
-        <div className="mouse-folowing-color-text" ref={followerRef}>
-          view
-        </div>
-        <div className="project-container">
-          {projectsData.map((item) => (
-            <div
-              className="project"
-              key={item.src}
-              onClick={() => navigateWithTransition(`/projects/${item.src}`)}
+      <section className="projects" id="projects">
+        <div className="selected-work-header">
+          <h2 className="selected-work-title">
+            Selected work
+            <sup className="selected-work-count">
+              ({String(projectsData.length).padStart(2, "0")})
+            </sup>
+          </h2>
+
+          <div className="selected-work-meta">
+            <p>
+              Selected case studies and recent launches, each designed from a
+              blank page.
+            </p>
+            <a
+              href={`/projects/${projectsData[0].src}`}
+              className="selected-work-all"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateWithTransition(`/projects/${projectsData[0].src}`);
+              }}
             >
-              <div className="project-image">
-                <img src={item.img} alt={item.heading} />
-              </div>
-              <div className="project-info">
-                <div className="first-container">
-                  <div className="year">({item.year})</div>
-                  <div className="heading">{item.heading}</div>
-                  <div className="sub-heading">{item.desc}</div>
+              All {projectsData.length} projects
+            </a>
+          </div>
+        </div>
+
+        <div className="project-container">
+          {projectsData.map((item, idx) => {
+            const indexLabel = `${String(idx + 1).padStart(2, "0")} / ${String(
+              projectsData.length,
+            ).padStart(2, "0")}`;
+            const tags = [
+              item.firstPreset,
+              item.secondPreset,
+              item.thirdPreset,
+              String(item.year),
+            ].filter(Boolean);
+            const statNumber =
+              item.resultNumber ||
+              item.pages ||
+              (item.images ? item.images.length : 4);
+            const statLabel = item.resultLabel || "screens, designed and built";
+
+            return (
+              <article
+                className="project"
+                key={item.src}
+                onClick={() => navigateWithTransition(`/projects/${item.src}`)}
+              >
+                <div className="project-card-inner">
+                  <div className="project-info">
+                    <div className="project-card-top">
+                      <span>{indexLabel}</span>
+                      <span>Case study</span>
+                    </div>
+
+                    <div className="first-container">
+                      <h3 className="heading">{item.heading}</h3>
+                      <div className="project-subtitle">
+                        {item.firstPreset} · {item.year}
+                      </div>
+                      <p className="sub-heading">{item.desc}</p>
+                      <div className="project-tags">
+                        {tags.map((tag) => (
+                          <span className="project-tag" key={tag}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="project-card-bottom">
+                      <div className="project-stat">
+                        <span className="project-stat-num">{statNumber}</span>
+                        <span className="project-stat-label">{statLabel}</span>
+                      </div>
+
+                      <span className="project-view-btn">
+                        <span>View case study</span>
+                        <span className="project-view-circle" aria-hidden="true">
+                          <i className="ri-arrow-right-line"></i>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="project-image">
+                    <img
+                      src={item.backgroundImage || item.img}
+                      alt={item.heading}
+                    />
+                  </div>
                 </div>
-                <div className="second-container">
-                  <div className="landing-page">{item.firstPreset}</div>
-                  <div className="line-div"></div>
-                  <div className="mobile-app lineY">{item.secondPreset}</div>
-                  {item.thirdPreset && <div className="line-div"></div>}
-                  <div className="redesign">{item.thirdPreset || ""}</div>
-                </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
