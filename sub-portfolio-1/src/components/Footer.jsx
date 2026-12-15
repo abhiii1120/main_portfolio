@@ -1,53 +1,184 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import SocialIcons from "./SocialIcons";
+import { usePageTransition } from "../context/usePageTransition";
+import { projectsData } from "../data/portfolioData";
 
 export default function Footer() {
-  const footerRef = useRef(null);
+  const { navigateWithTransition } = usePageTransition();
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.to(".main-text", {
-        x: "-100%",
-        duration: 50,
-        ease: "none",
-        repeat: -1,
-      });
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const handleLinkClick = (e, to, options) => {
+    e.preventDefault();
+    navigateWithTransition(to, options);
+  };
 
   return (
-    <section className="footer" ref={footerRef}>
-      <div className="navbar"></div>
-      <div className="main-content">
-        <div className="main-text">-Reach Out</div>
-        <div className="main-text">-Reach Out</div>
-        <div className="main-text">-Reach Out</div>
-      </div>
+    <footer className="footer-reveal-wrap">
+      <div className="footer-pin-hero">
+        <img
+          src="https://framerusercontent.com/images/wMoYduUKAz8Xh6RTKnOvPGEbro.png"
+          alt="Abhinay Mhatre portfolio backdrop"
+          className="footer-pin-bg"
+        />
+        <div className="footer-pin-scrim" aria-hidden="true"></div>
 
-      <div className="secondary-content">
-        <SocialIcons />
-        <div className="contacts-container">
-          <div className="mail">
-            Mail: <span>abhinaymhatre1234@gmail.com</span>
-          </div>
-          <div className="phone">
-            Phone: <span>+91 7738281080</span>
-          </div>
+        <div className="footer-pin-content">
+          <span className="footer-pin-eyebrow">AVAILABLE FOR WORK</span>
+          <h2 className="footer-pin-headline">
+            LET&apos;S BUILD
+            <br />
+            SOMETHING GREAT
+          </h2>
+          <a
+            href="/contacts"
+            className="footer-pin-cta"
+            onClick={(e) => handleLinkClick(e, "/contacts")}
+          >
+            <span className="footer-pin-cta-pill">Start a project</span>
+            <span className="footer-pin-cta-circle" aria-hidden="true">
+              <i className="ri-arrow-right-line"></i>
+            </span>
+          </a>
         </div>
       </div>
-      <img
-        src="https://framerusercontent.com/images/wMoYduUKAz8Xh6RTKnOvPGEbro.png"
-        className="desktop-image"
-        alt=""
-      />
-      <img
-        src="https://framerusercontent.com/images/wMoYduUKAz8Xh6RTKnOvPGEbro.png"
-        className="mobile-image"
-        alt=""
-      />
-    </section>
+
+      <div className="footer-sheet-wrap">
+        <div className="footer-sheet">
+          <div className="footer-sheet-grid">
+            <div className="footer-brand-col">
+              <a
+                href="/"
+                className="footer-brand-mark"
+                onClick={(e) => handleLinkClick(e, "/")}
+              >
+                Abhinay
+              </a>
+            </div>
+
+            <div className="footer-links-cols">
+              <div className="footer-col">
+                <span className="footer-col-title">NAVIGATION</span>
+                <a href="/" onClick={(e) => handleLinkClick(e, "/")}>
+                  Home
+                </a>
+                <a
+                  href="/#projects"
+                  onClick={(e) =>
+                    handleLinkClick(e, "/", { scrollTarget: "#projects" })
+                  }
+                >
+                  Works
+                </a>
+                <a href="/about" onClick={(e) => handleLinkClick(e, "/about")}>
+                  About
+                </a>
+                <a
+                  href="/contacts"
+                  onClick={(e) => handleLinkClick(e, "/contacts")}
+                >
+                  Contact
+                </a>
+              </div>
+
+              <div className="footer-col">
+                <span className="footer-col-title">PROJECTS</span>
+                {projectsData.slice(0, 4).map((project) => (
+                  <a
+                    key={project.src}
+                    href={`/projects/${project.src}`}
+                    onClick={(e) =>
+                      handleLinkClick(e, `/projects/${project.src}`)
+                    }
+                  >
+                    {project.heading}
+                  </a>
+                ))}
+              </div>
+
+              <div className="footer-col">
+                <span className="footer-col-title">CONNECT</span>
+                <a
+                  href="mailto:abhinaymhatre1234@gmail.com"
+                  rel="noreferrer"
+                >
+                  Email
+                </a>
+                <a
+                  href="https://www.linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-contact-col">
+              <div className="footer-contact-item">
+                <span className="footer-col-title">EMAIL</span>
+                <a href="mailto:abhinaymhatre1234@gmail.com">
+                  abhinaymhatre1234@gmail.com
+                </a>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-col-title">PHONE</span>
+                <a href="tel:+917738281080">+91 7738281080</a>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-col-title">LOCATION</span>
+                <span>Navi Mumbai, India</span>
+                <span className="footer-contact-note">Working worldwide</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="footer-sheet-socials">
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <i className="ri-linkedin-box-fill" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <i className="ri-github-fill" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X"
+            >
+              <i className="ri-twitter-x-fill" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
+              <i className="ri-instagram-line" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div className="footer-bottom-bar">
+          <span>© 2026 ABHINAY MHATRE</span>
+          <span>FULL-STACK &amp; UI/UX DEVELOPER</span>
+        </div>
+      </div>
+    </footer>
   );
 }
