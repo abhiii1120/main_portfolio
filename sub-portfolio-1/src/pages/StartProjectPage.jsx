@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import Navbar from "../components/Navbar";
 import PillButton from "../components/PillButton";
@@ -63,7 +63,86 @@ const LOCATION_OPTIONS = [
   "Europe",
   "Middle East",
   "Remote / Other",
-];
+].map((loc) => ({ value: loc }));
+
+function CustomSelect({ id, value, options, onChange, compact = false }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  const activeOption = options.find((opt) => opt.value === value) || options[0];
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleOutside = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`sp-custom-select ${compact ? "is-compact" : ""} ${
+        open ? "is-open" : ""
+      }`}
+    >
+      <button
+        id={id}
+        type="button"
+        className="sp-select-trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <div className="sp-select-preview">
+          <strong>{activeOption?.value}</strong>
+          {activeOption?.hint && <span>{activeOption.hint}</span>}
+        </div>
+        <i className="ri-arrow-down-s-line sp-select-chevron" aria-hidden="true"></i>
+      </button>
+
+      {open && (
+        <div className="sp-select-menu" role="listbox">
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                className={`sp-select-option ${isSelected ? "is-selected" : ""}`}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+              >
+                <div className="sp-option-copy">
+                  <strong>{opt.value}</strong>
+                  {opt.hint && <span>{opt.hint}</span>}
+                </div>
+                {isSelected && (
+                  <i className="ri-check-line sp-option-check" aria-hidden="true"></i>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function StartProjectPage() {
   const [step, setStep] = useState(1);
@@ -159,8 +238,6 @@ export default function StartProjectPage() {
   };
 
   const progressPercent = (step / 4) * 100;
-  const selectedProjectMeta =
-    PROJECT_TYPES.find((p) => p.value === projectType) || PROJECT_TYPES[0];
 
   return (
     <div className="start-project-page">
@@ -312,27 +389,12 @@ export default function StartProjectPage() {
                       <label className="sp-field-label" htmlFor="sp-project">
                         Project
                       </label>
-                      <div className="sp-select-box">
-                        <div className="sp-select-preview">
-                          <strong>{selectedProjectMeta.value}</strong>
-                          <span>{selectedProjectMeta.hint}</span>
-                        </div>
-                        <i
-                          className="ri-arrow-down-s-line"
-                          aria-hidden="true"
-                        ></i>
-                        <select
-                          id="sp-project"
-                          value={projectType}
-                          onChange={(e) => setProjectType(e.target.value)}
-                        >
-                          {PROJECT_TYPES.map((p) => (
-                            <option key={p.value} value={p.value}>
-                              {p.value} — {p.hint}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      <CustomSelect
+                        id="sp-project"
+                        value={projectType}
+                        options={PROJECT_TYPES}
+                        onChange={setProjectType}
+                      />
                     </div>
 
                     <div className="sp-field-group">
@@ -435,23 +497,13 @@ export default function StartProjectPage() {
                           <label htmlFor="sp-location">Location</label>
                           <span className="sp-optional">optional</span>
                         </div>
-                        <div className="sp-select-inline">
-                          <select
-                            id="sp-location"
-                            value={location}
-                            onChange={(e) => setLocation(e.target.value)}
-                          >
-                            {LOCATION_OPTIONS.map((loc) => (
-                              <option key={loc} value={loc}>
-                                {loc}
-                              </option>
-                            ))}
-                          </select>
-                          <i
-                            className="ri-arrow-down-s-line"
-                            aria-hidden="true"
-                          ></i>
-                        </div>
+                        <CustomSelect
+                          id="sp-location"
+                          value={location}
+                          options={LOCATION_OPTIONS}
+                          onChange={setLocation}
+                          compact
+                        />
                       </div>
 
                       <div className="sp-input-field">
