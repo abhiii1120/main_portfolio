@@ -56,8 +56,9 @@ export default function ProjectsPage() {
   const briefImages = (project.images || []).filter(
     (src) => src && src !== heroImage
   );
-  const desktopPreview = allImages[0] || heroImage;
-  const mobilePreview = allImages[1] || allImages[0] || heroImage;
+  const desktopPreview = project.liveSiteImage || allImages[0] || heroImage;
+  const mobilePreview =
+    project.liveSiteMobile || allImages[1] || allImages[0] || heroImage;
   const liveDomain =
     project.liveDomain || `${project.src || "project"}.abhinaymhatre.com`;
   const liveHref = project.liveUrl || `https://${liveDomain}`;
@@ -67,6 +68,20 @@ export default function ProjectsPage() {
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".project-case-title, .project-case-intro",
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          delay:0.5,
+        },
+      );
+
       gsap.from(".case-reveal", {
         y: 24,
         opacity: 0,
@@ -101,11 +116,11 @@ export default function ProjectsPage() {
       <main className="project-case-container">
         <div className="project-case-topbar case-reveal">
           <a
-            href="/#projects"
+            href="/work"
             className="all-work-link"
             onClick={(e) => {
               e.preventDefault();
-              navigateWithTransition("/", { scrollTarget: "#projects" });
+              navigateWithTransition("/work");
             }}
           >
             All work
@@ -116,9 +131,9 @@ export default function ProjectsPage() {
         </div>
 
         <header className="project-case-header">
-          <h1 className="project-case-title case-reveal">{project.heading}</h1>
+          <h1 className="project-case-title">{project.heading}</h1>
 
-          <div className="project-case-intro case-reveal">
+          <div className="project-case-intro">
             <p className="project-case-desc">{project.desc}</p>
             <div className="project-case-meta">
               <span>{project.year}</span>
@@ -245,15 +260,12 @@ export default function ProjectsPage() {
               </div>
             </div>
 
-            <div className="live-phone-frame">
-              <div className="phone-notch" aria-hidden="true"></div>
-              <div className="phone-viewport">
-                <img
-                  src={mobilePreview}
-                  alt={`${project.heading} mobile preview`}
-                  onLoad={() => ScrollTrigger.refresh()}
-                />
-              </div>
+            <div className="live-mobile-asset">
+              <img
+                src={mobilePreview}
+                alt={`${project.heading} mobile preview`}
+                onLoad={() => ScrollTrigger.refresh()}
+              />
             </div>
           </div>
         </section>

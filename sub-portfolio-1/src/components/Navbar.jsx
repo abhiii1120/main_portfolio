@@ -27,7 +27,8 @@ export default function Navbar() {
     navigateWithTransition(to, options);
   };
 
-  const isWorksActive = pathname === "/" || pathname.startsWith("/projects");
+  const isWorksActive =
+    pathname === "/work" || pathname.startsWith("/projects");
   const isAboutActive = pathname.startsWith("/about");
   const isContactActive = pathname.startsWith("/contacts");
 
@@ -70,11 +71,9 @@ export default function Navbar() {
           <div className="site-navbar-right">
             <nav className="nav-pill" aria-label="Main navigation">
               <a
-                href="/#projects"
+                href="/work"
                 className={`nav-pill-link ${isWorksActive ? "is-active" : ""}`}
-                onClick={(e) =>
-                  handleNavClick(e, "/", { scrollTarget: "#projects" })
-                }
+                onClick={(e) => handleNavClick(e, "/work")}
               >
                 Works
               </a>
@@ -138,12 +137,7 @@ export default function Navbar() {
           <a href="/" onClick={(e) => handleNavClick(e, "/")}>
             Home
           </a>
-          <a
-            href="/#projects"
-            onClick={(e) =>
-              handleNavClick(e, "/", { scrollTarget: "#projects" })
-            }
-          >
+          <a href="/work" onClick={(e) => handleNavClick(e, "/work")}>
             Works
           </a>
           <a href="/about" onClick={(e) => handleNavClick(e, "/about")}>

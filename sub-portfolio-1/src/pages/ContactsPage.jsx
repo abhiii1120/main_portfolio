@@ -13,7 +13,6 @@ export default function ContactsPage() {
   } = useForm({
     defaultValues: {
       name: "",
-      designation: "",
       email: "",
       message: "",
     },
@@ -39,9 +38,7 @@ export default function ContactsPage() {
           to_name: import.meta.env.VITE_EMAILJS_TO_NAME || "abhinay",
           from_email: data.email,
           to_email: import.meta.env.VITE_EMAILJS_TO_EMAIL || "abhinaymhatre1234@gmail.com",
-          message: data.designation?.trim()
-            ? `Job Title: ${data.designation.trim()}\n\n${data.message}`
-            : data.message,
+          message: data.message,
         },
         publicKey,
       );
@@ -57,11 +54,12 @@ export default function ContactsPage() {
     <section className="reach-out">
       <Navbar />
       <div className="main-section">
-        <div className="first-container">Reach Out</div>
+        <div className="first-container">Hire Me</div>
         <div className="second-container">
           <form className="form-container" onSubmit={handleSubmit(onSubmit)}>
             <div className="header">
-              Tell me about your idea. <span>I&apos;ll take it from there.</span>
+              Looking to hire me for your team or role?{" "}
+              <span>Let&apos;s connect.</span>
             </div>
             <div>
               <input
@@ -77,13 +75,6 @@ export default function ContactsPage() {
                 </p>
               )}
             </div>
-            <input
-              type="text"
-              id="designation"
-              autoComplete="off"
-              placeholder="Job title"
-              {...register("designation")}
-            />
             <div>
               <input
                 type="email"

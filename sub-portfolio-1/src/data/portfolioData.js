@@ -9,11 +9,10 @@ export const projectsData = [
       "Cove is a full-stack AI chat assistant built with React, TypeScript, Express, MongoDB, LangChain, and Gemini. It supports streaming SSE responses, live web search via Tavily, long-term user memory, and document RAG for PDF and text uploads with cited answers, alongside text-to-image, image-to-image, and PDF generation. Secured with Google OAuth, JWT refresh-token rotation, and rate limiting, and deployed on AWS using ECS, ECR, and CloudFront.",
     img: "/images/cove/cove-login.png",
     backgroundImage: "/images/cove/cove_mainpage.png",
+    liveSiteImage:"/images/cove/cove_chat.png",
+    liveSiteMobile:"/images/cove/cove_chat_mobile.png",
     images: [
-      "/images/cove/cove-login.png",
-      "/images/cove/cove-mainpage.png",
-      "/images/cove/cove-image-gen.jpg",
-      "/images/cove/cove-account.png",
+      "/images/cove/cove_laptop.png",
     ],
     firstPreset: "Full-Stack AI",
     secondPreset: "RAG & GenAI",
@@ -32,6 +31,7 @@ export const projectsData = [
     img: "https://framerusercontent.com/images/EHSkKBS5f12yNXJu5VZ8VAMv4.png",
     backgroundImage:
       "https://framerusercontent.com/images/La32y794CcZboMk8PScVdQ2O5Rk.png",
+      liveSiteMobile:"/images/vintage/vintage_mobile.png",
     images: [
       "https://framerusercontent.com/images/dpH59tOrpjh2BbTx4bRKGTL4K3k.jpeg",
       "https://framerusercontent.com/images/FnQEH6GWRIWArah0ZLeqmHEFg.jpeg",

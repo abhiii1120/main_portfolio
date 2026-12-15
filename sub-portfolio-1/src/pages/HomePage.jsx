@@ -280,11 +280,11 @@ export default function HomePage() {
               blank page.
             </p>
             <a
-              href={`/projects/${projectsData[0].src}`}
+              href="/work"
               className="selected-work-all"
               onClick={(e) => {
                 e.preventDefault();
-                navigateWithTransition(`/projects/${projectsData[0].src}`);
+                navigateWithTransition("/work");
               }}
             >
               All {projectsData.length} projects
