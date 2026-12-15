@@ -148,7 +148,7 @@ export default function HomePage() {
 
       const startColor = theme === "light" ? "#dad7cf" : "#2a2827";
       const primaryEnd = theme === "light" ? "#141414" : "#ffffff";
-      const mutedEnd = theme === "light" ? "#746e64" : "#f05038";
+      const mutedEnd = "#f05038";
 
       const t2 = gsap.timeline({
         scrollTrigger: {
