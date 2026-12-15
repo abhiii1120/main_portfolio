@@ -19,10 +19,26 @@ export default function ProjectsPage() {
   const foundIndex = projectsData.findIndex((p) => p.src === slug);
   const projectIndex = foundIndex >= 0 ? foundIndex : 0;
   const project = projectsData[projectIndex];
-  const nextProject = projectsData[(projectIndex + 1) % projectsData.length];
+  const nextIndex = (projectIndex + 1) % projectsData.length;
+  const nextProject = projectsData[nextIndex];
 
   const currentCounter = String(projectIndex + 1).padStart(2, "0");
+  const nextCounter = String(nextIndex + 1).padStart(2, "0");
   const totalCounter = String(projectsData.length).padStart(2, "0");
+  const nextPresets = [
+    nextProject.firstPreset,
+    nextProject.secondPreset,
+    nextProject.thirdPreset,
+  ]
+    .filter(Boolean)
+    .slice(0, 2)
+    .join(" · ");
+  const resultStat =
+    project.resultNumber ||
+    project.pages ||
+    (project.images ? project.images.length : 4);
+  const resultLabel = project.resultLabel || "screens, designed and built";
+  const resultText = project.resultText || project.overview || project.desc;
   const presets = [
     project.firstPreset,
     project.secondPreset,
@@ -173,7 +189,6 @@ export default function ProjectsPage() {
                   <img
                     src={src}
                     alt={`${project.heading} showcase ${idx + 1}`}
-                    loading="lazy"
                     onLoad={() => ScrollTrigger.refresh()}
                   />
                 </div>
@@ -201,7 +216,14 @@ export default function ProjectsPage() {
             </div>
           </div>
 
-          <div className="live-stage">
+          <div
+            className="live-stage"
+            style={
+              project.liveStageBg
+                ? { backgroundColor: project.liveStageBg }
+                : undefined
+            }
+          >
             <div className="live-desktop-frame">
               <div className="browser-bar">
                 <div className="browser-dots" aria-hidden="true">
@@ -209,13 +231,16 @@ export default function ProjectsPage() {
                   <span></span>
                   <span></span>
                 </div>
-                <div className="browser-url">{liveDomain}</div>
+                <div className="browser-url">
+                  <i className="ri-search-line" aria-hidden="true"></i>
+                  <span>{liveDomain}</span>
+                </div>
               </div>
               <div className="browser-viewport">
                 <img
                   src={desktopPreview}
                   alt={`${project.heading} desktop preview`}
-                  loading="lazy"
+                  onLoad={() => ScrollTrigger.refresh()}
                 />
               </div>
             </div>
@@ -226,27 +251,58 @@ export default function ProjectsPage() {
                 <img
                   src={mobilePreview}
                   alt={`${project.heading} mobile preview`}
-                  loading="lazy"
+                  onLoad={() => ScrollTrigger.refresh()}
                 />
               </div>
             </div>
           </div>
         </section>
 
-        <div className="project-case-next case-reveal">
-          <span className="next-label">Next project</span>
-          <a
-            href={`/projects/${nextProject.src}`}
-            className="next-link"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateWithTransition(`/projects/${nextProject.src}`);
-            }}
-          >
-            <span>{nextProject.heading}</span>
-            <i className="ri-arrow-right-line" aria-hidden="true"></i>
-          </a>
-        </div>
+        <section className="project-case-result">
+          <div className="result-stat-col">
+            <span className="result-number">{resultStat}</span>
+            <span className="result-caption">{resultLabel}</span>
+          </div>
+          <div className="result-copy-col">
+            <span className="result-label">The result</span>
+            <p className="result-statement">{resultText}</p>
+          </div>
+        </section>
+
+        <a
+          href={`/projects/${nextProject.src}`}
+          className="project-case-next-card"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateWithTransition(`/projects/${nextProject.src}`);
+          }}
+        >
+          <img
+            src={nextProject.backgroundImage || nextProject.img}
+            alt={nextProject.heading}
+            className="next-card-bg"
+          />
+          <div className="next-card-overlay" aria-hidden="true"></div>
+
+          <div className="next-card-top">
+            <span className="next-card-label">Next project</span>
+            <span className="next-card-counter">
+              {nextCounter} / {totalCounter}
+            </span>
+          </div>
+
+          <div className="next-card-bottom">
+            <div className="next-card-title-wrap">
+              <h3 className="next-card-title">{nextProject.heading}</h3>
+              {nextPresets && (
+                <span className="next-card-sub">{nextPresets}</span>
+              )}
+            </div>
+            <span className="next-card-arrow" aria-hidden="true">
+              <i className="ri-arrow-right-line"></i>
+            </span>
+          </div>
+        </a>
       </main>
 
       <Footer />

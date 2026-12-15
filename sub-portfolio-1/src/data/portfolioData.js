@@ -18,6 +18,7 @@ export const projectsData = [
     firstPreset: "Full-Stack AI",
     secondPreset: "RAG & GenAI",
     thirdPreset: "AWS Cloud",
+    liveStageBg: "#e9dfd1",
     src: "cove",
   },
   {
@@ -40,6 +41,7 @@ export const projectsData = [
     firstPreset: "landing Page",
     secondPreset: "Mobile App",
     thirdPreset: "Redesign",
+    liveStageBg: "#e2e6eb",
     src: "formula-vintage",
   },
   {
@@ -59,6 +61,7 @@ export const projectsData = [
     ],
     firstPreset: "Website Design",
     secondPreset: "Branding",
+    liveStageBg: "#f0e3d6",
     src: "sprey-zest",
   },
   {
@@ -79,6 +82,7 @@ export const projectsData = [
     ],
     firstPreset: "Desktop App",
     secondPreset: "Mobile App",
+    liveStageBg: "#e3e7e2",
     src: "super-pro",
   },
   {
@@ -101,6 +105,7 @@ export const projectsData = [
     firstPreset: "Mobile App",
     secondPreset: "Branding",
     thirdPreset: "Website Design",
+    liveStageBg: "#e6e3dd",
     src: "architech-buildings",
   },
 ];

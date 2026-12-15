@@ -35,7 +35,14 @@ export function TransitionProvider({ children }) {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
+    resizeObserver.observe(document.body);
+
     return () => {
+      resizeObserver.disconnect();
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;
@@ -54,8 +61,15 @@ export function TransitionProvider({ children }) {
     });
   }, []);
 
-  // Handle pending scroll target after route change
+  // Handle pending scroll target & resize sync after route change
   useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      if (lenisRef.current) {
+        lenisRef.current.resize();
+      }
+      ScrollTrigger.refresh();
+    });
+
     if (pendingScrollTargetRef.current) {
       const target = pendingScrollTargetRef.current;
       pendingScrollTargetRef.current = null;
@@ -68,6 +82,8 @@ export function TransitionProvider({ children }) {
         }
       });
     }
+
+    return () => cancelAnimationFrame(rafId);
   }, [location.pathname, location.search]);
 
   const scrollToSection = useCallback((selector) => {
