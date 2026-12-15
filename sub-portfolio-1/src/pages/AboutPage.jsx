@@ -5,20 +5,53 @@ import SplitType from "split-type";
 import Navbar from "../components/Navbar";
 import AnimatedButton from "../components/AnimatedButton";
 import Footer from "../components/Footer";
-import { experienceData } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
+import { useTheme } from "../context/ThemeContext";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const capabilities = [
+  { name: "React.js", count: "14" },
+  { name: "Next.js", count: "06" },
+  { name: "TypeScript", count: "10" },
+  { name: "Node.js & Express", count: "08" },
+  { name: "LangChain & AI", count: "05" },
+  { name: "AWS & Docker", count: "04" },
+  { name: "Figma UI/UX", count: "12" },
+];
+
+const principles = [
+  {
+    index: "01 / 04",
+    title: "Clarity. Every decision brings focus.",
+    desc: "Layouts, words and motion that point visitors to what they came for.",
+  },
+  {
+    index: "02 / 04",
+    title: "Precision. From layout to motion.",
+    desc: "Spacing, type and timing checked on every screen size before launch.",
+  },
+  {
+    index: "03 / 04",
+    title: "Purpose. Each choice supports a goal.",
+    desc: "Every page is planned around what the business needs a visitor to do.",
+  },
+  {
+    index: "04 / 04",
+    title: "Performance. Fast, fluid, reliable.",
+    desc: "A design is complete only when it works as beautifully as it looks.",
+  },
+];
 
 export default function AboutPage() {
   const pageRef = useRef(null);
   const { navigateWithTransition } = usePageTransition();
+  const { theme } = useTheme();
 
   useEffect(() => {
     const splitInstances = [];
 
     const ctx = gsap.context(() => {
-      // Intro char split
       const mainText = new SplitType(".about-us-info span", {
         types: "chars",
         tagName: "char",
@@ -26,7 +59,6 @@ export default function AboutPage() {
       splitInstances.push(mainText);
       gsap.set(".char", { display: "inline" });
 
-      // Entrance animation
       const t1 = gsap.timeline();
       t1.from(
         ".about-us-info, .first-container, .second-container, .third-container",
@@ -68,50 +100,6 @@ export default function AboutPage() {
         { color: "#222" },
         { color: "#f05038", stagger: 1.25, duration: 1 },
       );
-
-      // Experience timeline hover animations
-      const timelines = pageRef.current.querySelectorAll(".timeline");
-      const listeners = [];
-
-      timelines.forEach((elem) => {
-        const bg = elem.querySelector(".orange-bg");
-        const divs = elem.querySelectorAll("div");
-
-        const onEnter = () => {
-          gsap.to(bg, {
-            height: "100%",
-            duration: 0.2,
-            ease: "power3.out",
-          });
-          gsap.to(divs, {
-            color: "#fff",
-            duration: 0,
-          });
-        };
-
-        const onLeave = () => {
-          gsap.to(bg, {
-            height: "0%",
-            duration: 0.2,
-            ease: "power3.out",
-          });
-          gsap.to(divs, {
-            color: "",
-            duration: 0,
-          });
-        };
-
-        elem.addEventListener("mouseenter", onEnter);
-        elem.addEventListener("mouseleave", onLeave);
-        listeners.push({ elem, onEnter, onLeave });
-      });
-
-      return () => {
-        listeners.forEach(({ elem, onEnter, onLeave }) => {
-          elem.removeEventListener("mouseenter", onEnter);
-          elem.removeEventListener("mouseleave", onLeave);
-        });
-      };
     }, pageRef);
 
     return () => {
@@ -119,6 +107,52 @@ export default function AboutPage() {
       splitInstances.forEach((instance) => instance.revert());
     };
   }, []);
+
+  // Theme-aware scroll reveal for "What I hold to"
+  useEffect(() => {
+    const splitInstances = [];
+    const ctx = gsap.context(() => {
+      const startColor = theme === "light" ? "#dad7cf" : "#2a2827";
+      const endColor = theme === "light" ? "#141414" : "#ffffff";
+      const rows = pageRef.current.querySelectorAll(".principle-row");
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".principles-list",
+          start: "top 75%",
+          end: "bottom 55%",
+          scrub: 1,
+        },
+      });
+
+      rows.forEach((row) => {
+        const titleEl = row.querySelector(".principle-title");
+        const descEl = row.querySelector(".principle-desc");
+        const split = new SplitType(titleEl, {
+          types: "chars",
+          tagName: "span",
+        });
+        splitInstances.push(split);
+        gsap.set(titleEl.querySelectorAll(".char"), { display: "inline" });
+
+        tl.fromTo(
+          split.chars,
+          { color: startColor },
+          { color: endColor, stagger: 0.08, duration: 0.8 },
+        ).fromTo(
+          descEl,
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.45 },
+          "<+=0.2",
+        );
+      });
+    }, pageRef);
+
+    return () => {
+      ctx.revert();
+      splitInstances.forEach((instance) => instance.revert());
+    };
+  }, [theme]);
 
   return (
     <div ref={pageRef} style={{ height: "100%", width: "100%" }}>
@@ -131,25 +165,21 @@ export default function AboutPage() {
               alt=""
             />
             <span>
-              I&apos;m a full stack developer with a year of hands-on experience
-              building and shipping web applications. I work closely with
-              designers, product teams, and clients to turn ideas into clean,
-              functional products — from intuitive front-end interfaces to solid
-              back-end systems. I care about writing code that&apos;s
-              maintainable, scalable, and actually solves the problem at hand.
+              I&apos;m a Full-Stack Developer with 1+ year of industry experience
+              (including internship) in React and UI/UX design. I build
+              AI-powered applications with Node.js, LangChain, and AWS — turning
+              ideas into clean, scalable products from intuitive front-end
+              interfaces to solid back-end systems.
             </span>
           </div>
           <div className="sub-about-us-container">
             <div className="first-container">
-              I graduated from Pillai College of Arts, Commerce and Science in
-              2025 and have been working as a Software Developer at Comflex
-              Technologies ever since. In that year, I&apos;ve had the chance to
-              work on real products, collaborate with cross-functional teams,
-              and sharpen my skills across the full stack — from building
-              responsive interfaces to designing backend systems that hold up
-              under pressure. I&apos;m still early in my career, but I bring
-              genuine curiosity, a strong foundation, and the drive to keep
-              growing with every project I take on.
+              I graduated with a B.Sc. in Computer Science (9.07 CGPA) from
+              Pillai College of Arts, Commerce and Science in 2025 and worked as
+              a Software Developer at Comflex Tech in Thane. There, I designed
+              UI/UX in Figma for web platforms, built 20+ reusable React
+              components, and developed an import-export management portal with
+              complex multi-step forms and API integrations.
             </div>
             <div className="second-container">
               Most of my work sits at the intersection of front-end and back-end
@@ -185,16 +215,60 @@ export default function AboutPage() {
         />
       </section>
 
-      <section className="timelines">
-        <div className="title">// Experience &amp; Education</div>
-        <div className="timeline-container">
-          {experienceData.map((item, idx) => (
-            <div className="timeline" key={`${item.name}-${idx}`}>
-              <div className="first-text">{item.post}</div>
-              <div className="second-text">{item.name}</div>
-              <div className="third-text">{item.duration}</div>
-              <div className="fourth-text">{item.location}</div>
-              <div className="orange-bg"></div>
+      <section className="about-process-section">
+        <div className="about-process-grid">
+          <div className="about-process-left">
+            <h2 className="about-process-title">
+              One person,
+              <br />
+              start to finish
+            </h2>
+          </div>
+
+          <div className="about-process-right">
+            <p className="about-process-lead">
+              I work with founders, studios, and ambitious teams across the
+              globe, taking each product from the first conversation to launch
+              and beyond.
+            </p>
+            <p className="about-process-body">
+              Every project starts with clear goals, your audience, and product
+              architecture—set down before a single pixel or line of code moves.
+              Then I design every layout mobile-first in Figma and build it with
+              React, Next.js, Node.js, and modern cloud infrastructure.
+            </p>
+            <p className="about-process-body">
+              After launch I stay on for performance tuning, AI integrations,
+              and technical support so the product keeps up as your business
+              grows.
+            </p>
+
+            <div className="about-capabilities-grid">
+              {capabilities.map((item) => (
+                <div className="about-capability-cell" key={item.name}>
+                  <span className="capability-name">{item.name}</span>
+                  <span className="capability-count">{item.count}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-principles-section">
+        <div className="principles-header">
+          <h2 className="principles-heading">What I hold to</h2>
+          <p className="principles-subtitle">
+            Four things every project has to get right before it goes live.
+          </p>
+        </div>
+
+        <div className="principles-list">
+          {principles.map((item) => (
+            <div className="principle-row" key={item.index}>
+              <span className="principle-index">{item.index}</span>
+              <h3 className="principle-title">{item.title}</h3>
+              <p className="principle-desc">{item.desc}</p>
             </div>
           ))}
         </div>

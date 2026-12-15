@@ -1,5 +1,26 @@
 export const projectsData = [
   {
+    year: 2026,
+    heading: "Cove",
+    titleFirstWord: "Cove",
+    titleSecondWord: "AI",
+    desc: "Full-stack AI chat assistant featuring streaming responses (SSE), live web search, long-term user memory, and document RAG with cited answers — plus text-to-image, image-to-image, and PDF generation, deployed on AWS.",
+    overview:
+      "Cove is a full-stack AI chat assistant built with React, TypeScript, Express, MongoDB, LangChain, and Gemini. It supports streaming SSE responses, live web search via Tavily, long-term user memory, and document RAG for PDF and text uploads with cited answers, alongside text-to-image, image-to-image, and PDF generation. Secured with Google OAuth, JWT refresh-token rotation, and rate limiting, and deployed on AWS using ECS, ECR, and CloudFront.",
+    img: "/images/cove/cove-login.png",
+    backgroundImage: "/images/cove/cove_mainpage.png",
+    liveSiteImage:"/images/cove/cove_chat.png",
+    liveSiteMobile:"/images/cove/cove_chat_mobile.png",
+    images: [
+      "/images/cove/cove_laptop.png",
+    ],
+    firstPreset: "Full-Stack AI",
+    secondPreset: "RAG & GenAI",
+    thirdPreset: "AWS Cloud",
+    liveStageBg: "#e9dfd1",
+    src: "cove",
+  },
+  {
     year: 2020,
     heading: "Formula Vintage",
     titleFirstWord: "Formula",
@@ -10,6 +31,7 @@ export const projectsData = [
     img: "https://framerusercontent.com/images/EHSkKBS5f12yNXJu5VZ8VAMv4.png",
     backgroundImage:
       "https://framerusercontent.com/images/La32y794CcZboMk8PScVdQ2O5Rk.png",
+      liveSiteMobile:"/images/vintage/vintage_mobile.png",
     images: [
       "https://framerusercontent.com/images/dpH59tOrpjh2BbTx4bRKGTL4K3k.jpeg",
       "https://framerusercontent.com/images/FnQEH6GWRIWArah0ZLeqmHEFg.jpeg",
@@ -19,6 +41,7 @@ export const projectsData = [
     firstPreset: "landing Page",
     secondPreset: "Mobile App",
     thirdPreset: "Redesign",
+    liveStageBg: "#e2e6eb",
     src: "formula-vintage",
   },
   {
@@ -38,6 +61,7 @@ export const projectsData = [
     ],
     firstPreset: "Website Design",
     secondPreset: "Branding",
+    liveStageBg: "#f0e3d6",
     src: "sprey-zest",
   },
   {
@@ -58,6 +82,7 @@ export const projectsData = [
     ],
     firstPreset: "Desktop App",
     secondPreset: "Mobile App",
+    liveStageBg: "#e3e7e2",
     src: "super-pro",
   },
   {
@@ -80,6 +105,7 @@ export const projectsData = [
     firstPreset: "Mobile App",
     secondPreset: "Branding",
     thirdPreset: "Website Design",
+    liveStageBg: "#e6e3dd",
     src: "architech-buildings",
   },
 ];
@@ -118,27 +144,21 @@ export const testimonialsData = [
 
 export const experienceData = [
   {
-    name: "Comflex Technologies",
+    name: "Comflex Tech",
     post: "Software Developer",
-    duration: "April 2025 - March 2026",
+    duration: "Apr 2025 - Mar 2026",
     location: "Thane",
   },
   {
-    name: "Comflex Technologies",
-    post: "Software Developer Intern",
-    duration: "April 2024 - June 2024",
+    name: "Comflex Tech",
+    post: "Internship Trainee",
+    duration: "Apr 2024 - Jun 2024",
     location: "Thane",
   },
   {
-    name: "Quantum learnings",
-    post: "cyberSecurity Intern & Training",
-    duration: "April 2024 - June 2024",
-    location: "Remote",
-  },
-  {
-    name: "Pillai University",
-    post: "Student",
-    duration: "June 2022 - March 2025",
+    name: "Pillai College of Arts, Commerce & Science",
+    post: "B.Sc. Computer Science (CGPA: 9.07/10)",
+    duration: "2022 - 2025",
     location: "Panvel",
   },
 ];

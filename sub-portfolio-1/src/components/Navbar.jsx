@@ -1,49 +1,24 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { usePageTransition } from "../context/usePageTransition";
+import { useTheme } from "../context/ThemeContext";
+import PillButton from "./PillButton";
 
 export default function Navbar() {
-  const navRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const { pathname } = useLocation();
   const { navigateWithTransition } = usePageTransition();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const hoverUnderlines = navRef.current.querySelectorAll(".hover-underline");
-      const listeners = [];
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
 
-      hoverUnderlines.forEach((element) => {
-        const line = element.querySelector(".line");
-        const onEnter = () => {
-          gsap.to(line, {
-            width: "100%",
-            duration: 0.75,
-            delay: 0.1,
-            ease: "power2.out",
-          });
-        };
-        const onLeave = () => {
-          gsap.to(line, {
-            width: "0%",
-            duration: 0.5,
-            ease: "power2.in",
-          });
-        };
-
-        element.addEventListener("mouseenter", onEnter);
-        element.addEventListener("mouseleave", onLeave);
-        listeners.push({ element, onEnter, onLeave });
-      });
-
-      return () => {
-        listeners.forEach(({ element, onEnter, onLeave }) => {
-          element.removeEventListener("mouseenter", onEnter);
-          element.removeEventListener("mouseleave", onLeave);
-        });
-      };
-    }, navRef);
-
-    return () => ctx.revert();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleNavClick = (e, to, options) => {
@@ -52,49 +27,102 @@ export default function Navbar() {
     navigateWithTransition(to, options);
   };
 
+  const isWorksActive =
+    pathname === "/work" || pathname.startsWith("/projects");
+  const isAboutActive = pathname.startsWith("/about");
+  const isContactActive = pathname.startsWith("/contacts");
+
   return (
     <>
-      <div className="navbar" ref={navRef}>
-        <nav>
-          <div className="main-logo hover-underline">
-            <a href="/" onClick={(e) => handleNavClick(e, "/")}>
-              {" "}
-              © Abhi Design &amp; Strategy
-            </a>
-            <div className="line"></div>
-          </div>
-          <div className="sub-menu hover-underline">
+      <header className="site-navbar">
+        <div className="site-navbar-inner">
+          <div className="site-navbar-left">
             <a
-              href="/#projects"
-              onClick={(e) => handleNavClick(e, "/", { scrollTarget: "#projects" })}
+              href="/"
+              className="brand-mark"
+              onClick={(e) => handleNavClick(e, "/")}
             >
-              {" "}
-              Projects
+              Abhinay
             </a>
-            <div className="line"></div>
+
+            <div className={`nav-info-group ${isScrolled ? "is-hidden" : ""}`}>
+              <div className="nav-info-block">
+                <span className="nav-info-primary">
+                  <span className="status-dot" aria-hidden="true"></span>
+                  Available for projects
+                </span>
+                <a
+                  href="mailto:abhinaymhatre1234@gmail.com"
+                  className="nav-info-secondary"
+                >
+                  abhinaymhatre1234@gmail.com
+                </a>
+              </div>
+
+              <div className="nav-info-block">
+                <span className="nav-info-primary">
+                  Full-Stack &amp; UI/UX Developer
+                </span>
+                <span className="nav-info-secondary">Working worldwide</span>
+              </div>
+            </div>
           </div>
-          <div className="sub-menu hover-underline">
-            <a href="/about" onClick={(e) => handleNavClick(e, "/about")}>
-              {" "}
-              About
-            </a>
-            <div className="line"></div>
+
+          <div className="site-navbar-right">
+            <nav className="nav-pill" aria-label="Main navigation">
+              <a
+                href="/work"
+                className={`nav-pill-link ${isWorksActive ? "is-active" : ""}`}
+                onClick={(e) => handleNavClick(e, "/work")}
+              >
+                Works
+              </a>
+              <a
+                href="/about"
+                className={`nav-pill-link ${isAboutActive ? "is-active" : ""}`}
+                onClick={(e) => handleNavClick(e, "/about")}
+              >
+                About
+              </a>
+              <a
+                href="/contacts"
+                className={`nav-pill-link ${isContactActive ? "is-active" : ""}`}
+                onClick={(e) => handleNavClick(e, "/contacts")}
+              >
+                Contact
+              </a>
+            </nav>
+
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            >
+              <i
+                className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"}
+                aria-hidden="true"
+              ></i>
+            </button>
+
+            <PillButton
+              label="Start a project"
+              href="/start-project"
+              onClick={(e) => handleNavClick(e, "/start-project")}
+            />
+
+            <button
+              type="button"
+              className="mobile-menu-trigger"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open navigation menu"
+            >
+              <i className="ri-menu-line" aria-hidden="true"></i>
+            </button>
           </div>
-          <div className="sub-menu hover-underline">
-            <a href="/contacts" onClick={(e) => handleNavClick(e, "/contacts")}>
-              {" "}
-              Contact
-            </a>
-            <div className="line"></div>
-          </div>
-          <i
-            className="ri-menu-line"
-            onClick={() => setMenuOpen(true)}
-            role="button"
-            aria-label="Open navigation menu"
-          ></i>
-        </nav>
-      </div>
+        </div>
+      </header>
 
       {menuOpen && (
         <div className="mobile-menu-overlay">
@@ -109,11 +137,8 @@ export default function Navbar() {
           <a href="/" onClick={(e) => handleNavClick(e, "/")}>
             Home
           </a>
-          <a
-            href="/#projects"
-            onClick={(e) => handleNavClick(e, "/", { scrollTarget: "#projects" })}
-          >
-            Projects
+          <a href="/work" onClick={(e) => handleNavClick(e, "/work")}>
+            Works
           </a>
           <a href="/about" onClick={(e) => handleNavClick(e, "/about")}>
             About
@@ -121,6 +146,18 @@ export default function Navbar() {
           <a href="/contacts" onClick={(e) => handleNavClick(e, "/contacts")}>
             Contact
           </a>
+          <button
+            type="button"
+            className="mobile-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            <i
+              className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"}
+              aria-hidden="true"
+            ></i>
+            <span>{theme === "dark" ? "Light Theme" : "Dark Theme"}</span>
+          </button>
         </div>
       )}
     </>
