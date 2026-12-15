@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { projectsData } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function ProjectsPage() {
   const pageRef = useRef(null);
@@ -29,13 +32,24 @@ export default function ProjectsPage() {
     .join(" · ");
 
   const heroImage = project.backgroundImage || project.img;
-  const galleryImages = (project.images || []).filter(
+  const allImages = [
+    ...(project.images || []),
+    heroImage,
+    project.img,
+  ].filter(Boolean);
+  const briefImages = (project.images || []).filter(
     (src) => src && src !== heroImage
   );
+  const desktopPreview = allImages[0] || heroImage;
+  const mobilePreview = allImages[1] || allImages[0] || heroImage;
+  const liveDomain =
+    project.liveDomain || `${project.src || "project"}.abhinaymhatre.com`;
+  const liveHref = project.liveUrl || `https://${liveDomain}`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       gsap.from(".case-reveal", {
         y: 24,
@@ -45,9 +59,23 @@ export default function ProjectsPage() {
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
+
+      mm.add("(min-width: 1024px)", () => {
+        ScrollTrigger.create({
+          trigger: ".project-case-brief",
+          start: "top 110px",
+          end: "bottom 65%",
+          pin: ".brief-sticky-col",
+          pinSpacing: false,
+          invalidateOnRefresh: true,
+        });
+      });
     }, pageRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, [project.src]);
 
   return (
@@ -84,29 +112,126 @@ export default function ProjectsPage() {
         </header>
 
         <section className="project-case-hero case-reveal">
-          <img src={heroImage} alt={project.heading} />
+          <img
+            src={heroImage}
+            alt={project.heading}
+            onLoad={() => ScrollTrigger.refresh()}
+          />
         </section>
 
-        {project.overview && project.overview !== project.desc && (
-          <section className="project-case-overview case-reveal">
-            <span className="overview-label">Overview</span>
-            <p className="overview-copy">{project.overview}</p>
-          </section>
-        )}
+        <section className="project-case-specs case-reveal">
+          <div className="spec-cell">
+            <span className="spec-label">Project</span>
+            <strong className="spec-value">{project.heading}</strong>
+            <span className="spec-sub">{project.firstPreset || "Case study"}</span>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-label">Role</span>
+            <strong className="spec-value">Design and development</strong>
+            <span className="spec-sub">
+              {[project.secondPreset, project.thirdPreset]
+                .filter(Boolean)
+                .join(", ") || "Full-stack, UI/UX"}
+            </span>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-label">Platform</span>
+            <strong className="spec-value">
+              {project.platform || project.firstPreset || "Web"}
+            </strong>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-label">Year</span>
+            <strong className="spec-value">{project.year}</strong>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-label">Live site</span>
+            <a
+              href={liveHref}
+              target="_blank"
+              rel="noreferrer"
+              className="spec-link"
+            >
+              {liveDomain}
+            </a>
+          </div>
+        </section>
 
-        {galleryImages.length > 0 && (
-          <section className="project-case-gallery">
-            {galleryImages.map((src, idx) => (
-              <div className="project-case-frame case-reveal" key={src + idx}>
+        <section className="project-case-brief">
+          <div className="brief-sticky-col">
+            <h2 className="brief-heading">The brief</h2>
+          </div>
+
+          <div className="brief-content-col">
+            <p className="brief-statement">
+              {project.brief || project.overview || project.desc}
+            </p>
+
+            {(briefImages.length > 0 ? briefImages : [heroImage]).map(
+              (src, idx) => (
+                <div className="brief-image-frame" key={src + idx}>
+                  <img
+                    src={src}
+                    alt={`${project.heading} showcase ${idx + 1}`}
+                    loading="lazy"
+                    onLoad={() => ScrollTrigger.refresh()}
+                  />
+                </div>
+              )
+            )}
+          </div>
+        </section>
+
+        <section className="project-case-live">
+          <div className="live-header">
+            <h2 className="live-title">The live site</h2>
+            <div className="live-meta">
+              <p>
+                Desktop and phone, exactly as {project.heading} visitors see
+                them.
+              </p>
+              <a
+                href={liveHref}
+                target="_blank"
+                rel="noreferrer"
+                className="live-visit-link"
+              >
+                Visit {liveDomain}
+              </a>
+            </div>
+          </div>
+
+          <div className="live-stage">
+            <div className="live-desktop-frame">
+              <div className="browser-bar">
+                <div className="browser-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div className="browser-url">{liveDomain}</div>
+              </div>
+              <div className="browser-viewport">
                 <img
-                  src={src}
-                  alt={`${project.heading} showcase ${idx + 1}`}
+                  src={desktopPreview}
+                  alt={`${project.heading} desktop preview`}
                   loading="lazy"
                 />
               </div>
-            ))}
-          </section>
-        )}
+            </div>
+
+            <div className="live-phone-frame">
+              <div className="phone-notch" aria-hidden="true"></div>
+              <div className="phone-viewport">
+                <img
+                  src={mobilePreview}
+                  alt={`${project.heading} mobile preview`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div className="project-case-next case-reveal">
           <span className="next-label">Next project</span>
