@@ -110,37 +110,7 @@ export const projectsData = [
   },
 ];
 
-export const testimonialsData = [
-  {
-    number: "01",
-    whiteText: '"His keen eye for detail and innovative approach',
-    orangeText:
-      ' impressed our team, turning challenges into creative solutions that set him apart."',
-    name: "//Maya Lopez",
-    designation: "CEO, fundwizz",
-    image:
-      "https://framerusercontent.com/images/vaGwxP5Q1rrfPrJWzUgQEKNI3d4.jpeg",
-  },
-  {
-    number: "02",
-    whiteText:
-      '"His strong problem-solving skills and dedication to excellence consistently elevated our projects,',
-    orangeText: ' making a lasting impact on the team."',
-    name: "//George Jones",
-    designation: "Product Manager, Gliss",
-    image:
-      "https://framerusercontent.com/images/HXxqdOgeSyp0Pa6ApRv3XDvEZ4I.jpeg",
-  },
-  {
-    number: "03",
-    whiteText: '"With a unique blend of creativity and precision,',
-    orangeText: ' he brought fresh perspectives that drove meaningful results."',
-    name: "//Ray Brown",
-    designation: "Head of Product, ISO",
-    image:
-      "https://framerusercontent.com/images/g2ytds0rbKSOU0uWIsl2tuVkyAc.jpeg",
-  },
-];
+
 
 export const experienceData = [
   {
