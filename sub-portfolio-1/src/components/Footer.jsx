@@ -21,11 +21,13 @@ export default function Footer() {
         <div className="footer-pin-scrim" aria-hidden="true"></div>
 
         <div className="footer-pin-content">
-          <span className="footer-pin-eyebrow">AVAILABLE FOR WORK</span>
+          <span className="footer-pin-eyebrow">
+            OPEN TO ROLES &amp; SELECT PROJECTS
+          </span>
           <h2 className="footer-pin-headline">
-            LET&apos;S BUILD
+            ENGINEERING MEETS
             <br />
-            SOMETHING GREAT
+            THOUGHTFUL DESIGN
           </h2>
           <PillButton
             label="Start a project"
@@ -92,12 +94,6 @@ export default function Footer() {
               <div className="footer-col">
                 <span className="footer-col-title">CONNECT</span>
                 <a
-                  href="mailto:abhinaymhatre1234@gmail.com"
-                  rel="noreferrer"
-                >
-                  Email
-                </a>
-                <a
                   href="https://www.linkedin.com"
                   target="_blank"
                   rel="noreferrer"
@@ -110,6 +106,20 @@ export default function Footer() {
                   rel="noreferrer"
                 >
                   GitHub
+                </a>
+                <a
+                  href="https://leetcode.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LeetCode
+                </a>
+                <a
+                  href="https://x.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  X (Twitter)
                 </a>
               </div>
             </div>
@@ -141,6 +151,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
+              title="LinkedIn"
             >
               <i className="ri-linkedin-box-fill" aria-hidden="true"></i>
             </a>
@@ -149,24 +160,27 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
+              title="GitHub"
             >
               <i className="ri-github-fill" aria-hidden="true"></i>
             </a>
             <a
-              href="https://twitter.com"
+              href="https://leetcode.com"
               target="_blank"
               rel="noreferrer"
-              aria-label="X"
+              aria-label="LeetCode"
+              title="LeetCode"
             >
-              <i className="ri-twitter-x-fill" aria-hidden="true"></i>
+              <i className="ri-code-box-fill" aria-hidden="true"></i>
             </a>
             <a
-              href="https://instagram.com"
+              href="https://x.com"
               target="_blank"
               rel="noreferrer"
-              aria-label="Instagram"
+              aria-label="X (Twitter)"
+              title="X (Twitter)"
             >
-              <i className="ri-instagram-line" aria-hidden="true"></i>
+              <i className="ri-twitter-x-fill" aria-hidden="true"></i>
             </a>
           </div>
         </div>

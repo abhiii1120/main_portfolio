@@ -50,8 +50,8 @@ export default function WorkPage() {
 
           <div className="work-header-right">
             <p className="work-header-desc">
-              Websites, AI products, and full-stack platforms—each designed from
-              a blank page and built to ship cleanly.
+              Full-stack AI platforms, cloud-deployed web apps, and UI/UX case
+              studies—built from architecture to production.
             </p>
             <a
               href="/start-project"

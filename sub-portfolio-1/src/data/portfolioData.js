@@ -1,6 +1,32 @@
 export const projectsData = [
   {
     year: 2026,
+    heading: "Auren",
+    titleFirstWord: "Auren",
+    titleSecondWord: "IDE",
+    desc: "AI Web App Builder & Cloud IDE microservices platform where a LangChain & Gemini agent generates and edits Next.js apps in isolated Kubernetes pods with live preview and AWS S3 sync.",
+    overview:
+      "Auren is a microservices-based AI Web App Builder & Cloud IDE built with React, TypeScript, Express, MongoDB, Redis, RabbitMQ, Docker, Kubernetes, and AWS. An AI agent powered by LangChain and Gemini creates and edits Next.js applications from natural-language prompts inside isolated per-project Kubernetes pods, complete with a browser code editor, live preview, AWS S3 file sync, Redis idle-pod cleanup, and RabbitMQ service messaging deployed on AWS EKS and CloudFront.",
+    img: "/images/auren/auren_login.png",
+    backgroundImage: "/images/auren/auren_laptop.jpg",
+    liveSiteImage: "/images/auren/auren_mainpage.png",
+    liveSiteMobile: "/images/auren/auren_mobile.png",
+    firstImage: "/images/auren/auren_login.png",
+    images: [
+      "/images/auren/auren_login.png",
+      "/images/auren/auren_laptop.jpg",
+    ],
+    firstPreset: "AI Cloud IDE",
+    secondPreset: "Kubernetes & AWS",
+    thirdPreset: "Microservices",
+    platform: "React · K8s · AWS",
+    liveDomain: "github.com/abhiii1120/auren",
+    liveUrl: "https://github.com/abhiii1120/auren",
+    liveStageBg: "#e4e7ec",
+    src: "auren",
+  },
+  {
+    year: 2026,
     heading: "Cove",
     titleFirstWord: "Cove",
     titleSecondWord: "AI",
@@ -8,12 +34,11 @@ export const projectsData = [
     overview:
       "Cove is a full-stack AI chat assistant built with React, TypeScript, Express, MongoDB, LangChain, and Gemini. It supports streaming SSE responses, live web search via Tavily, long-term user memory, and document RAG for PDF and text uploads with cited answers, alongside text-to-image, image-to-image, and PDF generation. Secured with Google OAuth, JWT refresh-token rotation, and rate limiting, and deployed on AWS using ECS, ECR, and CloudFront.",
     img: "/images/cove/cove-login.png",
-    backgroundImage: "/images/cove/cove_mainpage.png",
-    liveSiteImage:"/images/cove/cove_chat.png",
-    liveSiteMobile:"/images/cove/cove_chat_mobile.png",
-    images: [
-      "/images/cove/cove_laptop.png",
-    ],
+    backgroundImage: "/images/cove/cove_laptop.png",
+    liveSiteImage: "/images/cove/cove_chat.png",
+    liveSiteMobile: "/images/cove/cove_chat_mobile.png",
+    firstImage: "/images/cove/cove_mainpage.png",
+    images: ["/images/cove/cove_laptop.png"],
     firstPreset: "Full-Stack AI",
     secondPreset: "RAG & GenAI",
     thirdPreset: "AWS Cloud",
@@ -31,7 +56,7 @@ export const projectsData = [
     img: "https://framerusercontent.com/images/EHSkKBS5f12yNXJu5VZ8VAMv4.png",
     backgroundImage:
       "https://framerusercontent.com/images/La32y794CcZboMk8PScVdQ2O5Rk.png",
-      liveSiteMobile:"/images/vintage/vintage_mobile.png",
+    liveSiteMobile: "/images/vintage/vintage_mobile.png",
     images: [
       "https://framerusercontent.com/images/dpH59tOrpjh2BbTx4bRKGTL4K3k.jpeg",
       "https://framerusercontent.com/images/FnQEH6GWRIWArah0ZLeqmHEFg.jpeg",
@@ -109,8 +134,6 @@ export const projectsData = [
     src: "architech-buildings",
   },
 ];
-
-
 
 export const experienceData = [
   {
