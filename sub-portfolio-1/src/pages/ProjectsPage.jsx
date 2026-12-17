@@ -288,7 +288,11 @@ export default function ProjectsPage() {
           }}
         >
           <img
-            src={nextProject.backgroundImage || nextProject.img}
+            src={
+              nextProject.firstImage ||
+              nextProject.backgroundImage ||
+              nextProject.img
+            }
             alt={nextProject.heading}
             className="next-card-bg"
           />

@@ -25,9 +25,9 @@ export default function Footer() {
             OPEN TO ROLES &amp; SELECT PROJECTS
           </span>
           <h2 className="footer-pin-headline">
-            ENGINEERING MEETS
+            LET&apos;S BUILD
             <br />
-            THOUGHTFUL DESIGN
+            SOMETHING GREAT
           </h2>
           <PillButton
             label="Start a project"
