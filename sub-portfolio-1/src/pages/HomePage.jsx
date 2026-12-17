@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import Navbar from "../components/Navbar";
-import SocialIcons from "../components/SocialIcons";
 import Footer from "../components/Footer";
 import ImageTrail from "../components/ImageTrail";
 import PillButton from "../components/PillButton";
@@ -25,13 +24,13 @@ export default function HomePage() {
     .slice(0, 10);
 
   const stackPills = [
-    { label: "React", icon: "ri-reactjs-line" },
-    { label: "Next.js", icon: "ri-nextjs-line" },
-    { label: "TypeScript", icon: "ri-code-s-slash-line" },
-    { label: "Node.js", icon: "ri-nodejs-line" },
-    { label: "LangChain & AI", icon: "ri-sparkling-line" },
+    { label: "React & TypeScript", icon: "ri-reactjs-line" },
+    { label: "Node.js & Express", icon: "ri-nodejs-line" },
+    { label: "LangChain & RAG", icon: "ri-sparkling-line" },
+    { label: "Docker & K8s", icon: "ri-server-line" },
     { label: "AWS Cloud", icon: "ri-cloud-line" },
-    { label: "UI/UX & GSAP", icon: "ri-layout-masonry-line" },
+    { label: "MongoDB & Redis", icon: "ri-database-2-line" },
+    { label: "Figma UI/UX", icon: "ri-layout-masonry-line" },
   ];
 
   useEffect(() => {
@@ -167,7 +166,7 @@ export default function HomePage() {
         </div>
 
         <div className="secondary-content">
-          <SocialIcons />
+          <div className="hero-spacer" aria-hidden="true"></div>
           <div className="web-designer-container">
             <div className="web-designer">// Full-Stack Developer</div>
             <div className="art-container">UI/UX &amp; AI</div>
@@ -211,8 +210,8 @@ export default function HomePage() {
               I&apos;m Abhinay.{" "}
             </span>
             <span className="reveal-text intro-muted-text">
-              A website is the first meeting with most of your customers. I make
-              sure it goes well.
+              Full-stack developer building AI-powered web apps from Figma
+              wireframes to AWS production.
             </span>
           </div>
 
@@ -227,26 +226,26 @@ export default function HomePage() {
 
           <div className="intro-columns">
             <div className="intro-col">
-              <h3 className="intro-col-title">What I do</h3>
+              <h3 className="intro-col-title">What I build</h3>
               <p className="intro-col-copy">
-                Websites and full-stack AI applications designed from a blank
-                page and built with React, Next.js, Node.js, and modern cloud
-                infrastructure.
+                End-to-end web apps, microservices, and GenAI products using
+                React, TypeScript, Node.js, LangChain, Docker, Kubernetes, and
+                AWS.
               </p>
             </div>
             <div className="intro-col">
-              <h3 className="intro-col-title">Who it&apos;s for</h3>
+              <h3 className="intro-col-title">Experience &amp; craft</h3>
               <p className="intro-col-copy">
-                Founders, studios, and ambitious teams who want a fast,
-                memorable product whose design and engineering finally match
-                their vision.
+                1+ year of industry experience at Comflex Tech shipping Figma
+                design systems, 20+ React components, and complex multi-step
+                portals.
               </p>
             </div>
             <div className="intro-col">
-              <h3 className="intro-col-title">What you get</h3>
+              <h3 className="intro-col-title">Work with me</h3>
               <p className="intro-col-copy">
-                A site that loads fast, reads clearly on every screen, and
-                launches ready to scale.{" "}
+                Open to Full-Stack / Frontend engineering roles and select
+                freelance product builds from zero to launch.{" "}
                 <a
                   href="/about"
                   className="intro-about-link"
@@ -276,8 +275,8 @@ export default function HomePage() {
 
           <div className="selected-work-meta">
             <p>
-              Selected case studies and recent launches, each designed from a
-              blank page.
+              Selected full-stack, AI, and UI/UX builds—from microservices and
+              RAG pipelines to production web apps.
             </p>
             <a
               href="/work"

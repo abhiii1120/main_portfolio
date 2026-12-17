@@ -47,15 +47,13 @@ export default function ProjectsPage() {
     .filter(Boolean)
     .join(" · ");
 
-  const heroImage = project.backgroundImage || project.img;
+  const heroImage = project.firstImage || project.backgroundImage || project.img;
   const allImages = [
     ...(project.images || []),
     heroImage,
     project.img,
   ].filter(Boolean);
-  const briefImages = (project.images || []).filter(
-    (src) => src && src !== heroImage
-  );
+  const briefImages = (project.images || []).filter(Boolean);
   const desktopPreview = project.liveSiteImage || allImages[0] || heroImage;
   const mobilePreview =
     project.liveSiteMobile || allImages[1] || allImages[0] || heroImage;

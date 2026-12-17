@@ -44,15 +44,19 @@ export default function SocialIcons() {
     <div className="socials" ref={containerRef}>
       <div className="linkedin social-icon">
         <i className="ri-linkedin-box-fill i"></i>
-        <span className="text"> Linkedin</span>
+        <span className="text"> LinkedIn</span>
+      </div>
+      <div className="github social-icon">
+        <i className="ri-github-fill i"></i>
+        <span className="text"> GitHub</span>
+      </div>
+      <div className="leetcode social-icon">
+        <i className="ri-code-box-fill i"></i>
+        <span className="text"> LeetCode</span>
       </div>
       <div className="twitter social-icon">
         <i className="ri-twitter-x-fill i"></i>
-        <span className="text"> Twitter</span>
-      </div>
-      <div className="instagram social-icon">
-        <i className="ri-instagram-line i"></i>
-        <span className="text"> Instagram</span>
+        <span className="text"> X</span>
       </div>
     </div>
   );

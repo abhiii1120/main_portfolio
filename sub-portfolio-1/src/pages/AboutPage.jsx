@@ -227,20 +227,18 @@ export default function AboutPage() {
 
           <div className="about-process-right">
             <p className="about-process-lead">
-              I work with founders, studios, and ambitious teams across the
-              globe, taking each product from the first conversation to launch
-              and beyond.
+              I build end-to-end web products—from UI/UX in Figma and React
+              frontends to Node.js microservices, AI pipelines, and AWS
+              deployments.
             </p>
             <p className="about-process-body">
-              Every project starts with clear goals, your audience, and product
-              architecture—set down before a single pixel or line of code moves.
-              Then I design every layout mobile-first in Figma and build it with
-              React, Next.js, Node.js, and modern cloud infrastructure.
+              With 1+ year of industry experience at Comflex Tech and a B.Sc. in
+              Computer Science (9.07 CGPA), I focus on clean architecture,
+              complex multi-step workflows, and fast, maintainable interfaces.
             </p>
             <p className="about-process-body">
-              After launch I stay on for performance tuning, AI integrations,
-              and technical support so the product keeps up as your business
-              grows.
+              Alongside full-time engineering roles, I partner with founders and
+              teams to take select products from first conversation to launch.
             </p>
 
             <div className="about-capabilities-grid">

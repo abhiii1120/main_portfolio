@@ -49,7 +49,7 @@ export default function Navbar() {
               <div className="nav-info-block">
                 <span className="nav-info-primary">
                   <span className="status-dot" aria-hidden="true"></span>
-                  Available for projects
+                  Open to roles &amp; projects
                 </span>
                 <a
                   href="mailto:abhinaymhatre1234@gmail.com"
@@ -63,7 +63,9 @@ export default function Navbar() {
                 <span className="nav-info-primary">
                   Full-Stack &amp; UI/UX Developer
                 </span>
-                <span className="nav-info-secondary">Working worldwide</span>
+                <span className="nav-info-secondary">
+                  Navi Mumbai · Worldwide
+                </span>
               </div>
             </div>
           </div>
