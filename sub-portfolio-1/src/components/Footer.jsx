@@ -94,28 +94,28 @@ export default function Footer() {
               <div className="footer-col">
                 <span className="footer-col-title">CONNECT</span>
                 <a
-                  href="https://www.linkedin.com"
+                  href="https://www.linkedin.com/in/abhinay-mhatre-33b5b9285"
                   target="_blank"
                   rel="noreferrer"
                 >
                   LinkedIn
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/abhiii1120"
                   target="_blank"
                   rel="noreferrer"
                 >
                   GitHub
                 </a>
                 <a
-                  href="https://leetcode.com"
+                  href="https://leetcode.com/u/abhinaymhatre1234/"
                   target="_blank"
                   rel="noreferrer"
                 >
                   LeetCode
                 </a>
                 <a
-                  href="https://x.com"
+                  href="https://x.com/AbhinayMhatre1"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -147,7 +147,7 @@ export default function Footer() {
 
           <div className="footer-sheet-socials">
             <a
-              href="https://www.linkedin.com"
+              href="https://www.linkedin.com/in/abhinay-mhatre-33b5b9285"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -156,7 +156,7 @@ export default function Footer() {
               <i className="ri-linkedin-box-fill" aria-hidden="true"></i>
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/abhiii1120"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -165,7 +165,7 @@ export default function Footer() {
               <i className="ri-github-fill" aria-hidden="true"></i>
             </a>
             <a
-              href="https://leetcode.com"
+              href="https://leetcode.com/u/abhinaymhatre1234/"
               target="_blank"
               rel="noreferrer"
               aria-label="LeetCode"
@@ -174,7 +174,7 @@ export default function Footer() {
               <i className="ri-code-box-fill" aria-hidden="true"></i>
             </a>
             <a
-              href="https://x.com"
+              href="https://x.com/AbhinayMhatre1"
               target="_blank"
               rel="noreferrer"
               aria-label="X (Twitter)"

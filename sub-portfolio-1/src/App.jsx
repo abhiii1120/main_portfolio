@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { TransitionProvider } from "./context/TransitionContext";
 import CustomCursor from "./components/CustomCursor";
+import RouteMeta from "./components/RouteMeta";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ContactsPage from "./pages/ContactsPage";
@@ -13,6 +14,7 @@ function App() {
   return (
     <BrowserRouter>
       <ThemeProvider>
+        <RouteMeta />
         <CustomCursor />
         <TransitionProvider>
           <Routes>

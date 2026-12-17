@@ -42,22 +42,46 @@ export default function SocialIcons() {
 
   return (
     <div className="socials" ref={containerRef}>
-      <div className="linkedin social-icon">
+      <a
+        href="https://www.linkedin.com/in/abhinay-mhatre-33b5b9285"
+        target="_blank"
+        rel="noreferrer"
+        className="linkedin social-icon"
+        style={{ color: "inherit", textDecoration: "none" }}
+      >
         <i className="ri-linkedin-box-fill i"></i>
         <span className="text"> LinkedIn</span>
-      </div>
-      <div className="github social-icon">
+      </a>
+      <a
+        href="https://github.com/abhiii1120"
+        target="_blank"
+        rel="noreferrer"
+        className="github social-icon"
+        style={{ color: "inherit", textDecoration: "none" }}
+      >
         <i className="ri-github-fill i"></i>
         <span className="text"> GitHub</span>
-      </div>
-      <div className="leetcode social-icon">
+      </a>
+      <a
+        href="https://leetcode.com/u/abhinaymhatre1234/"
+        target="_blank"
+        rel="noreferrer"
+        className="leetcode social-icon"
+        style={{ color: "inherit", textDecoration: "none" }}
+      >
         <i className="ri-code-box-fill i"></i>
         <span className="text"> LeetCode</span>
-      </div>
-      <div className="twitter social-icon">
+      </a>
+      <a
+        href="https://x.com/AbhinayMhatre1"
+        target="_blank"
+        rel="noreferrer"
+        className="twitter social-icon"
+        style={{ color: "inherit", textDecoration: "none" }}
+      >
         <i className="ri-twitter-x-fill i"></i>
         <span className="text"> X</span>
-      </div>
+      </a>
     </div>
   );
 }
