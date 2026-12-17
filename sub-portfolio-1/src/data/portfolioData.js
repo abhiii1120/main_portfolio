@@ -23,6 +23,8 @@ export const projectsData = [
     liveDomain: "github.com/abhiii1120/auren",
     liveUrl: "https://github.com/abhiii1120/auren",
     liveStageBg: "#e4e7ec",
+    resultText:
+      "A cloud-native AI IDE that spins up an isolated Kubernetes workspace per prompt, streams live Next.js previews, syncs files to S3, and cleans up idle pods automatically.",
     src: "auren",
   },
   {
@@ -43,6 +45,8 @@ export const projectsData = [
     secondPreset: "RAG & GenAI",
     thirdPreset: "AWS Cloud",
     liveStageBg: "#e9dfd1",
+    resultText:
+      "A production GenAI assistant with cited PDF RAG, live Tavily web search, image generation, and PDF exports—secured with OAuth and deployed on AWS ECS & CloudFront.",
     src: "cove",
   },
   {
@@ -67,6 +71,8 @@ export const projectsData = [
     secondPreset: "Mobile App",
     thirdPreset: "Redesign",
     liveStageBg: "#e2e6eb",
+    resultText:
+      "A refined editorial showcase and mobile experience that bridges classic automotive heritage with a clean, high-contrast digital storefront.",
     src: "formula-vintage",
   },
   {
@@ -87,6 +93,8 @@ export const projectsData = [
     firstPreset: "Website Design",
     secondPreset: "Branding",
     liveStageBg: "#f0e3d6",
+    resultText:
+      "A bold visual identity and product website built to stand out on shelves and carry that same high-energy personality online.",
     src: "sprey-zest",
   },
   {
@@ -108,6 +116,8 @@ export const projectsData = [
     firstPreset: "Desktop App",
     secondPreset: "Mobile App",
     liveStageBg: "#e3e7e2",
+    resultText:
+      "A focused desktop and mobile training experience built around athlete discipline, crisp typography, and zero-friction workout tracking.",
     src: "super-pro",
   },
   {
@@ -131,6 +141,8 @@ export const projectsData = [
     secondPreset: "Branding",
     thirdPreset: "Website Design",
     liveStageBg: "#e6e3dd",
+    resultText:
+      "A cohesive brand, web, and mobile architecture experience highlighting spatial clarity, warm materials, and effortless property discovery.",
     src: "architech-buildings",
   },
 ];
