@@ -196,6 +196,8 @@ export default function StartProjectPage() {
     setIsSubmitting(true);
 
     const summary = [
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
       `Services: ${services.join(", ")}`,
       `Project: ${projectType}`,
       `Budget: ${budget}`,

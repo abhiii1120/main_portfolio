@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import gsap from "gsap";
 import { usePageTransition } from "../context/usePageTransition";
 import { useTheme } from "../context/ThemeContext";
 import PillButton from "./PillButton";
@@ -7,6 +8,8 @@ import PillButton from "./PillButton";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const menuRef = useRef(null);
+  const isClosingRef = useRef(false);
   const { pathname } = useLocation();
   const { navigateWithTransition } = usePageTransition();
   const { theme, toggleTheme } = useTheme();
@@ -21,10 +24,112 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen || !menuRef.current) return;
+    isClosingRef.current = false;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
+      tl.fromTo(
+        menuRef.current,
+        { clipPath: "circle(0% at calc(100% - 2.25rem) 2.1rem)" },
+        {
+          clipPath: "circle(150% at calc(100% - 2.25rem) 2.1rem)",
+          duration: 0.65,
+          ease: "power4.inOut",
+        },
+      )
+        .fromTo(
+          ".mobile-menu-close",
+          { rotation: -90, scale: 0.5, opacity: 0 },
+          {
+            rotation: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.4,
+            ease: "back.out(1.7)",
+          },
+          0.18,
+        )
+        .fromTo(
+          ".mobile-menu-link",
+          { yPercent: 115, skewY: 5 },
+          {
+            yPercent: 0,
+            skewY: 0,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: "power4.out",
+          },
+          0.22,
+        )
+        .fromTo(
+          ".mobile-menu-footer",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+          0.36,
+        );
+    }, menuRef);
+
+    return () => ctx.revert();
+  }, [menuOpen]);
+
+  const closeMenu = (onDone) => {
+    if (!menuRef.current || isClosingRef.current) {
+      setMenuOpen(false);
+      onDone?.();
+      return;
+    }
+
+    isClosingRef.current = true;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        isClosingRef.current = false;
+        setMenuOpen(false);
+        onDone?.();
+      },
+    });
+
+    tl.to(".mobile-menu-close", {
+      rotation: 90,
+      scale: 0.6,
+      opacity: 0,
+      duration: 0.2,
+      ease: "power2.in",
+    })
+      .to(
+        ".mobile-menu-footer",
+        { y: 16, opacity: 0, duration: 0.2, ease: "power2.in" },
+        0,
+      )
+      .to(
+        ".mobile-menu-link",
+        {
+          yPercent: 115,
+          duration: 0.24,
+          stagger: 0.03,
+          ease: "power3.in",
+        },
+        0.04,
+      )
+      .to(
+        menuRef.current,
+        {
+          clipPath: "circle(0% at calc(100% - 2.25rem) 2.1rem)",
+          duration: 0.45,
+          ease: "power4.inOut",
+        },
+        0.14,
+      );
+  };
+
   const handleNavClick = (e, to, options) => {
     e.preventDefault();
-    setMenuOpen(false);
-    navigateWithTransition(to, options);
+    if (menuOpen) {
+      closeMenu(() => navigateWithTransition(to, options));
+    } else {
+      navigateWithTransition(to, options);
+    }
   };
 
   const isWorksActive =
@@ -127,39 +232,78 @@ export default function Navbar() {
       </header>
 
       {menuOpen && (
-        <div className="mobile-menu-overlay">
+        <div className="mobile-menu-overlay" ref={menuRef}>
           <button
             type="button"
             className="mobile-menu-close"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => closeMenu()}
             aria-label="Close navigation menu"
           >
             <i className="ri-close-line"></i>
           </button>
-          <a href="/" onClick={(e) => handleNavClick(e, "/")}>
-            Home
-          </a>
-          <a href="/work" onClick={(e) => handleNavClick(e, "/work")}>
-            Works
-          </a>
-          <a href="/about" onClick={(e) => handleNavClick(e, "/about")}>
-            About
-          </a>
-          <a href="/contacts" onClick={(e) => handleNavClick(e, "/contacts")}>
-            Contact
-          </a>
-          <button
-            type="button"
-            className="mobile-theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            <i
-              className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"}
-              aria-hidden="true"
-            ></i>
-            <span>{theme === "dark" ? "Light Theme" : "Dark Theme"}</span>
-          </button>
+
+          <nav className="mobile-menu-links" aria-label="Mobile navigation">
+            <div className="mobile-menu-item">
+              <a
+                href="/"
+                className="mobile-menu-link"
+                onClick={(e) => handleNavClick(e, "/")}
+              >
+                <span className="mobile-menu-num">01</span>
+                <span>Home</span>
+              </a>
+            </div>
+            <div className="mobile-menu-item">
+              <a
+                href="/work"
+                className="mobile-menu-link"
+                onClick={(e) => handleNavClick(e, "/work")}
+              >
+                <span className="mobile-menu-num">02</span>
+                <span>Works</span>
+              </a>
+            </div>
+            <div className="mobile-menu-item">
+              <a
+                href="/about"
+                className="mobile-menu-link"
+                onClick={(e) => handleNavClick(e, "/about")}
+              >
+                <span className="mobile-menu-num">03</span>
+                <span>About</span>
+              </a>
+            </div>
+            <div className="mobile-menu-item">
+              <a
+                href="/contacts"
+                className="mobile-menu-link"
+                onClick={(e) => handleNavClick(e, "/contacts")}
+              >
+                <span className="mobile-menu-num">04</span>
+                <span>Contact</span>
+              </a>
+            </div>
+          </nav>
+
+          <div className="mobile-menu-footer">
+            <PillButton
+              label="Start a project"
+              href="/start-project"
+              onClick={(e) => handleNavClick(e, "/start-project")}
+            />
+            <button
+              type="button"
+              className="mobile-theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            >
+              <i
+                className={theme === "dark" ? "ri-sun-line" : "ri-moon-line"}
+                aria-hidden="true"
+              ></i>
+              <span>{theme === "dark" ? "Light Theme" : "Dark Theme"}</span>
+            </button>
+          </div>
         </div>
       )}
     </>

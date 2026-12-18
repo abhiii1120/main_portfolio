@@ -57,9 +57,8 @@ export default function ProjectsPage() {
   const desktopPreview = project.liveSiteImage || allImages[0] || heroImage;
   const mobilePreview =
     project.liveSiteMobile || allImages[1] || allImages[0] || heroImage;
-  const liveDomain =
-    project.liveDomain || `${project.src || "project"}.abhinaymhatre.com`;
-  const liveHref = project.liveUrl || `https://${liveDomain}`;
+  const liveDomain = project.liveDomain || "github.com/abhiii1120";
+  const liveHref = project.liveUrl || "https://github.com/abhiii1120";
 
   useEffect(() => {
     window.scrollTo(0, 0);

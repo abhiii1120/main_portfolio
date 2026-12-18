@@ -45,6 +45,8 @@ export const projectsData = [
     secondPreset: "RAG & GenAI",
     thirdPreset: "AWS Cloud",
     liveStageBg: "#e9dfd1",
+    liveDomain: "d2aaxsplomle8o.cloudfront.net",
+    liveUrl: "https://d2aaxsplomle8o.cloudfront.net/",
     resultText:
       "A production GenAI assistant with cited PDF RAG, live Tavily web search, image generation, and PDF exports—secured with OAuth and deployed on AWS ECS & CloudFront.",
     src: "cove",
