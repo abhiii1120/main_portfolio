@@ -38,7 +38,7 @@ export default function ContactsPage() {
           to_name: import.meta.env.VITE_EMAILJS_TO_NAME || "abhinay",
           from_email: data.email,
           to_email: import.meta.env.VITE_EMAILJS_TO_EMAIL || "abhinaymhatre1234@gmail.com",
-          message: data.message,
+          message: `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,
         },
         publicKey,
       );
