@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="footer-reveal-wrap">
       <div className="footer-pin-hero">
         <img
-          src="https://framerusercontent.com/images/wMoYduUKAz8Xh6RTKnOvPGEbro.png"
+          src="/images/profile/footer-bg.jpg"
           alt="Abhinay Mhatre portfolio backdrop"
           className="footer-pin-bg"
         />

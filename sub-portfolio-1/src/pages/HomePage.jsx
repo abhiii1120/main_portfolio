@@ -173,14 +173,16 @@ export default function HomePage() {
           </div>
         </div>
         <img
-          src="https://framerusercontent.com/images/Vf3ttwzzGytt7OUDblUErIlU.png?width=2527&height=2152"
+          src="/images/profile/hero-desktop.jpg"
           className="desktop-image"
           alt=""
-        />
+          
+          />
         <img
-          src="https://framerusercontent.com/images/YZntridaSuh4p2a2ao83mCSmaw.png?width=2527&height=2152"
+          src="/images/profile/hero-mobile.jpg"
           className="mobile-image"
           alt=""
+         
         />
       </section>
 
