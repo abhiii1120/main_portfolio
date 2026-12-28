@@ -161,8 +161,8 @@ export default function AboutPage() {
         <div className="main-content">
           <div className="about-us-info">
             <img
-              src="https://framerusercontent.com/images/eqdgLN4Xmuz8xCo2QQ4tl2zSs.png?width=687&height=618"
-              alt=""
+              src="/images/profile/hero-desktop.jpg"
+              alt="Abhinay Mhatre"
             />
             <span>
               I&apos;m a Full-Stack Developer with 1+ year of industry experience

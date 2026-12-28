@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ImageTrail from "../components/ImageTrail";
 import PillButton from "../components/PillButton";
-import { projectsData } from "../data/portfolioData";
+import { projectsData, imageTrailImages } from "../data/portfolioData";
 import { usePageTransition } from "../context/usePageTransition";
 import { useTheme } from "../context/ThemeContext";
 
@@ -17,11 +17,6 @@ export default function HomePage() {
 
   const { navigateWithTransition } = usePageTransition();
   const { theme } = useTheme();
-
-  const trailImages = projectsData
-    .flatMap((p) => [p.backgroundImage, p.img, ...(p.images || []).slice(0, 2)])
-    .filter(Boolean)
-    .slice(0, 10);
 
   const stackPills = [
     { label: "React & TypeScript", icon: "ri-reactjs-line" },
@@ -188,7 +183,7 @@ export default function HomePage() {
 
       <section className="intro">
         <ImageTrail
-          items={trailImages}
+          items={imageTrailImages}
           className="intro-image-trail"
           size={200}
           threshold={80}
