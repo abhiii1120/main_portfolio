@@ -169,3 +169,17 @@ export const experienceData = [
     location: "Panvel",
   },
 ];
+
+export const imageTrailImages = [
+  "/images/profile/hero-desktop.jpg",
+  "/images/spray_zest/spray_zest_1.png",
+  "/images/profile/footer-bg.jpg",
+  "/images/super_pro/super_pro_mobile.png",
+  "/images/vintage/vintage_mobile.png",
+  "/images/spray_zest/spray_zest_2.png",
+  "/images/vintage/vintage_image_1.png",
+  "/images/vintage/vintage_image_2.png",
+  "/images/spray_zest/spray_zest_3.png",
+  "/images/vintage/vintage_image_3.png",
+  "/images/vintage/vintage_image_4.png",
+];
