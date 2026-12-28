@@ -99,54 +99,54 @@ export const projectsData = [
       "A bold visual identity and product website built to stand out on shelves and carry that same high-energy personality online.",
     src: "sprey-zest",
   },
-  {
-    year: 2020,
-    heading: "Super Pro",
-    titleFirstWord: "Super",
-    titleSecondWord: "Pro",
-    desc: "For Super-Pro, we redefined what it means to be a professional by focusing on the mindset and determination behind success, not just the achievements. the design highlighted the drive and passion of athletes, creating a bold, empowering experience the resonated with anyone striving for excellence.",
-    overview:
-      "For Super-Pro, we redefined what it means to be a professional by focusing on the mindset and determination behind success, not just the achievements. The design highlighted the drive and passion of athletes, creating a bold, empowering experience that resonated with anyone striving for excellence.",
-    img: "https://framerusercontent.com/images/VQY4WQ8E6fx261RhsoqM17bkt9E.png",
-    backgroundImage:
-      "https://framerusercontent.com/images/QkbMtMzh5ogYUcujuw1cyGf9358.jpeg",
-    images: [
-      "https://framerusercontent.com/images/TgCOD1g4P6yw0xSQEZhIozwxFM.png",
-      "https://framerusercontent.com/images/slcspMR1NaIfoLkOL2v9QNOYx1A.jpeg",
-      "https://framerusercontent.com/images/x5zSUyqafLvFikejlgiNcBkzPY.jpeg",
-    ],
-    firstPreset: "Desktop App",
-    secondPreset: "Mobile App",
-    liveStageBg: "#e3e7e2",
-    resultText:
-      "A focused desktop and mobile training experience built around athlete discipline, crisp typography, and zero-friction workout tracking.",
-    src: "super-pro",
-  },
-  {
-    year: 2024,
-    heading: "Architech Buildings",
-    titleFirstWord: "Architech",
-    titleSecondWord: "Buildings",
-    desc: "we redefined the comcept of modern living by creating a design that challenges conventional boundaries. Focusing on comfort, functionality, and unexpected elements, we transformed the ordinary into something extraordinary, making everyday experiences feel fresh and unique.",
-    overview:
-      "We redefined the concept of modern living by creating a design that challenges conventional boundaries. Focusing on comfort, functionality, and unexpected elements, we transformed the ordinary into something extraordinary, making everyday experiences feel fresh and unique.",
-    img: "https://framerusercontent.com/images/Z1w2O7B5xsN3Y7XkKgBi9kFOgps.jpg",
-    backgroundImage:
-      "https://framerusercontent.com/images/Z1w2O7B5xsN3Y7XkKgBi9kFOgps.jpg",
-    images: [
-      "https://framerusercontent.com/images/ljM8eWcOhVhTvZlGc4tCDt64.jpg",
-      "https://framerusercontent.com/images/qABwqIx0xbg95cqrqAiOHmoqwE.jpg",
-      "https://framerusercontent.com/images/BFvN8RfAXGmenGL1h9PCWyfFH8.jpg",
-      "https://framerusercontent.com/images/7WfroAh6YAklX3g1ndBbqQiPU.jpg",
-    ],
-    firstPreset: "Mobile App",
-    secondPreset: "Branding",
-    thirdPreset: "Website Design",
-    liveStageBg: "#e6e3dd",
-    resultText:
-      "A cohesive brand, web, and mobile architecture experience highlighting spatial clarity, warm materials, and effortless property discovery.",
-    src: "architech-buildings",
-  },
+  // {
+  //   year: 2020,
+  //   heading: "Super Pro",
+  //   titleFirstWord: "Super",
+  //   titleSecondWord: "Pro",
+  //   desc: "For Super-Pro, we redefined what it means to be a professional by focusing on the mindset and determination behind success, not just the achievements. the design highlighted the drive and passion of athletes, creating a bold, empowering experience the resonated with anyone striving for excellence.",
+  //   overview:
+  //     "For Super-Pro, we redefined what it means to be a professional by focusing on the mindset and determination behind success, not just the achievements. The design highlighted the drive and passion of athletes, creating a bold, empowering experience that resonated with anyone striving for excellence.",
+  //   img: "https://framerusercontent.com/images/VQY4WQ8E6fx261RhsoqM17bkt9E.png",
+  //   backgroundImage:
+  //     "https://framerusercontent.com/images/QkbMtMzh5ogYUcujuw1cyGf9358.jpeg",
+  //   images: [
+  //     "https://framerusercontent.com/images/TgCOD1g4P6yw0xSQEZhIozwxFM.png",
+  //     "https://framerusercontent.com/images/slcspMR1NaIfoLkOL2v9QNOYx1A.jpeg",
+  //     "https://framerusercontent.com/images/x5zSUyqafLvFikejlgiNcBkzPY.jpeg",
+  //   ],
+  //   firstPreset: "Desktop App",
+  //   secondPreset: "Mobile App",
+  //   liveStageBg: "#e3e7e2",
+  //   resultText:
+  //     "A focused desktop and mobile training experience built around athlete discipline, crisp typography, and zero-friction workout tracking.",
+  //   src: "super-pro",
+  // },
+  // {
+  //   year: 2024,
+  //   heading: "Architech Buildings",
+  //   titleFirstWord: "Architech",
+  //   titleSecondWord: "Buildings",
+  //   desc: "we redefined the comcept of modern living by creating a design that challenges conventional boundaries. Focusing on comfort, functionality, and unexpected elements, we transformed the ordinary into something extraordinary, making everyday experiences feel fresh and unique.",
+  //   overview:
+  //     "We redefined the concept of modern living by creating a design that challenges conventional boundaries. Focusing on comfort, functionality, and unexpected elements, we transformed the ordinary into something extraordinary, making everyday experiences feel fresh and unique.",
+  //   img: "https://framerusercontent.com/images/Z1w2O7B5xsN3Y7XkKgBi9kFOgps.jpg",
+  //   backgroundImage:
+  //     "https://framerusercontent.com/images/Z1w2O7B5xsN3Y7XkKgBi9kFOgps.jpg",
+  //   images: [
+  //     "https://framerusercontent.com/images/ljM8eWcOhVhTvZlGc4tCDt64.jpg",
+  //     "https://framerusercontent.com/images/qABwqIx0xbg95cqrqAiOHmoqwE.jpg",
+  //     "https://framerusercontent.com/images/BFvN8RfAXGmenGL1h9PCWyfFH8.jpg",
+  //     "https://framerusercontent.com/images/7WfroAh6YAklX3g1ndBbqQiPU.jpg",
+  //   ],
+  //   firstPreset: "Mobile App",
+  //   secondPreset: "Branding",
+  //   thirdPreset: "Website Design",
+  //   liveStageBg: "#e6e3dd",
+  //   resultText:
+  //     "A cohesive brand, web, and mobile architecture experience highlighting spatial clarity, warm materials, and effortless property discovery.",
+  //   src: "architech-buildings",
+  // },
 ];
 
 export const experienceData = [
