@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { usePageTransition } from "../context/usePageTransition";
 import { useTheme } from "../context/ThemeContext";
+import { useMusic } from "../context/MusicContext";
 import PillButton from "./PillButton";
 
 export default function Navbar() {
@@ -13,6 +14,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const { navigateWithTransition } = usePageTransition();
   const { theme, toggleTheme } = useTheme();
+  const { isPlaying, openFromNavbar } = useMusic();
 
   useEffect(() => {
     const onScroll = () => {
@@ -199,6 +201,19 @@ export default function Navbar() {
                 Contact
               </a>
             </nav>
+
+            <button
+              type="button"
+              className={`theme-toggle music-nav-btn ${isPlaying ? "is-playing" : ""}`}
+              onClick={openFromNavbar}
+              aria-label={isPlaying ? "Pause music" : "Play fav songs"}
+              title={isPlaying ? "Pause music" : "Play fav songs"}
+            >
+              <i
+                className={isPlaying ? "ri-disc-line" : "ri-music-2-line"}
+                aria-hidden="true"
+              ></i>
+            </button>
 
             <button
               type="button"

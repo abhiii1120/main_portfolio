@@ -183,3 +183,22 @@ export const imageTrailImages = [
   "/images/vintage/vintage_image_3.png",
   "/images/vintage/vintage_image_4.png",
 ];
+
+// Replace these URLs with local files in public/songs/ (e.g. "/songs/track-1.mp3")
+export const playlistTracks = [
+  {
+    title: "Midnight Drift",
+    artist: "Abhinay's Pick · 01",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+  },
+  {
+    title: "Neon Horizon",
+    artist: "Abhinay's Pick · 02",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+  },
+  {
+    title: "Quiet Orbit",
+    artist: "Abhinay's Pick · 03",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+  },
+];

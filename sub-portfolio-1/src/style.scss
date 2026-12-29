@@ -3931,3 +3931,208 @@ body,
     }
   }
 }
+
+/* =========================================================
+   Floating Background Music Prompt & Mini Player
+========================================================= */
+@keyframes musicWidgetIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.music-widget {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 95;
+  animation: musicWidgetIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @media (max-width: 640px) {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+.music-prompt-card,
+.music-player-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--nav-pill-bg);
+  border: 1px solid var(--nav-pill-border);
+  color: var(--secondary-text-color);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.music-prompt-card {
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-text-color);
+  }
+
+  .music-badge-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    background-color: var(--primary-text-color);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .music-prompt-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    padding-right: 0.25rem;
+  }
+
+  .music-prompt-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--secondary-text-color);
+  }
+
+  .music-prompt-sub {
+    font-size: 0.7rem;
+    color: var(--ternery-text-color);
+  }
+}
+
+.music-dismiss-btn,
+.music-ctrl-btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ternery-text-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: var(--nav-pill-active);
+    color: var(--secondary-text-color);
+  }
+}
+
+.music-player-pill {
+  padding: 0.5rem 0.65rem 0.5rem 0.85rem;
+
+  .music-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 14px;
+    flex-shrink: 0;
+
+    span {
+      width: 2.5px;
+      height: 100%;
+      border-radius: 2px;
+      background-color: var(--primary-text-color);
+      transform-origin: bottom;
+      transform: scaleY(0.35);
+    }
+
+    &.active span {
+      animation: eqBounce 0.75s ease-in-out infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+    }
+  }
+
+  .music-track-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    min-width: 90px;
+    max-width: 165px;
+  }
+
+  .music-track-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--secondary-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .music-track-artist {
+    font-size: 0.68rem;
+    color: var(--ternery-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .music-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-left: auto;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-nav-btn.is-playing {
+  border-color: var(--primary-text-color);
+  color: var(--primary-text-color);
+
+  i {
+    animation: spinSlow 4s linear infinite;
+  }
+}
