@@ -28,6 +28,12 @@ Personal portfolio website for **Abhinay Mhatre** (Full-Stack Developer, UI/UX &
 - **Interactive Image Trail:** Hover-triggered image trail in the home intro section (`ImageTrail` + `imageTrailImages` in `src/data/portfolioData.js`)
 - **SEO & Metadata:** Per-route document titles/meta tags (`RouteMeta`), `public/robots.txt`, and `public/sitemap.xml`
 
+## Projects Note
+
+> [!NOTE]
+> - **Real Projects:** **Auren** (AI Web App Builder & Cloud IDE) and **Cove** (Full-Stack AI Chat & RAG Assistant) are real, built projects.
+> - **Demo Projects:** **Formula Vintage** and **Sprey Zest** are demo/concept projects included in `src/data/portfolioData.js` for UI/layout showcase purposes and are not real client projects.
+
 ## Project Structure
 
 ```text
