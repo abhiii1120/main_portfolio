@@ -53,6 +53,7 @@ export const projectsData = [
   },
   {
     year: 2020,
+    isDemo: true,
     heading: "Formula Vintage",
     titleFirstWord: "Formula",
     titleSecondWord: "Vintage",
@@ -79,6 +80,7 @@ export const projectsData = [
   },
   {
     year: 2024,
+    isDemo: true,
     heading: "Sprey Zest",
     titleFirstWord: "Sprey",
     titleSecondWord: "Zest",

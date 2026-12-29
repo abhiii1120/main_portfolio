@@ -133,6 +133,9 @@ export default function ProjectsPage() {
           <div className="project-case-intro">
             <p className="project-case-desc">{project.desc}</p>
             <div className="project-case-meta">
+              {project.isDemo && (
+                <span className="project-demo-badge">Demo / Concept</span>
+              )}
               <span>{project.year}</span>
               {presets && <span>{presets}</span>}
             </div>
@@ -151,7 +154,11 @@ export default function ProjectsPage() {
           <div className="spec-cell">
             <span className="spec-label">Project</span>
             <strong className="spec-value">{project.heading}</strong>
-            <span className="spec-sub">{project.firstPreset || "Case study"}</span>
+            <span className="spec-sub">
+              {project.isDemo
+                ? "Demo / Concept"
+                : project.firstPreset || "Case study"}
+            </span>
           </div>
           <div className="spec-cell">
             <span className="spec-label">Role</span>

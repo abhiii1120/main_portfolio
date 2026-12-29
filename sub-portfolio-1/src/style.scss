@@ -2981,6 +2981,19 @@ body,
         span:first-child {
           color: var(--primary-text-color);
         }
+
+        .project-demo-badge {
+          display: inline-block;
+          padding: 0.15rem 0.55rem;
+          border-radius: 999px;
+          border: 1px solid rgba(236, 72, 21, 0.45);
+          background-color: rgba(236, 72, 21, 0.08);
+          color: #ec4815;
+          font-size: 0.72rem;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          margin-bottom: 0.25rem;
+        }
       }
     }
   }
