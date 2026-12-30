@@ -60,15 +60,14 @@ export const projectsData = [
     desc: "For Formula Vintage, we crafted a design that honors the rich heritage of classic cars while adding a modern twist. Combining timeless elegance with sleek, contemporary elements, we created an experience that appeals to both enthusiasts and newcomers, celebrating the past with a fresh perspective.",
     overview:
       "For Formula Vintage, we crafted a design that honors the rich heritage of classic cars while adding a modern twist. Combining timeless elegance with sleek, contemporary elements, we created an experience that appeals to both enthusiasts and newcomers, celebrating the past with a fresh perspective.",
-    img: "https://framerusercontent.com/images/EHSkKBS5f12yNXJu5VZ8VAMv4.png",
-    backgroundImage:
-      "https://framerusercontent.com/images/La32y794CcZboMk8PScVdQ2O5Rk.png",
+    img: "/images/vintage/vintage_image_1.png",
+    backgroundImage: "/images/vintage/vintage_image_1.png",
     liveSiteMobile: "/images/vintage/vintage_mobile.png",
     images: [
-      "https://framerusercontent.com/images/dpH59tOrpjh2BbTx4bRKGTL4K3k.jpeg",
-      "https://framerusercontent.com/images/FnQEH6GWRIWArah0ZLeqmHEFg.jpeg",
-      "https://framerusercontent.com/images/iBbyMINjy5PJdzFxli5XyQJsh8.jpeg",
-      "https://framerusercontent.com/images/ZpMJgVUV6z3STjkTpTEcO6gb7o.jpeg",
+      "/images/vintage/vintage_image_1.png",
+      "/images/vintage/vintage_image_2.png",
+      "/images/vintage/vintage_image_3.png",
+      "/images/vintage/vintage_image_4.png",
     ],
     firstPreset: "landing Page",
     secondPreset: "Mobile App",
@@ -87,12 +86,11 @@ export const projectsData = [
     desc: "For Sprey Zest, we took a playful, bold approach to packaging and branding. Instead of following the typical fresh or clean aesthetic, we infused energy and personality into every detail, making the product stand out of shelves and bringing a burst of excitement to the consumer experience.",
     overview:
       "For Sprey Zest, we took a playful, bold approach to packaging and branding. Instead of following the typical fresh or clean aesthetic, we infused energy and personality into every detail, making the product stand out on shelves and bringing a burst of excitement to the consumer experience.",
-    img: "https://framerusercontent.com/images/BUMWJfM7FAxHoEYXhMjW881wM.png",
-    backgroundImage:
-      "https://framerusercontent.com/images/OS1vfDT4H5nB1zNJVbXEOlUPi7Q.png",
+    img: "/images/spray_zest/spray_zest_1.png",
+    backgroundImage: "/images/spray_zest/spray_zest_1.png",
     images: [
-      "https://framerusercontent.com/images/PbYUosRgJqZLyjgxHzFEkfpoWG4.png",
-      "https://framerusercontent.com/images/og6oJurln4A0kIuKHsNduPbJ52w.png",
+      "/images/spray_zest/spray_zest_2.png",
+      "/images/spray_zest/spray_zest_3.png",
     ],
     firstPreset: "Website Design",
     secondPreset: "Branding",
@@ -184,4 +182,23 @@ export const imageTrailImages = [
   "/images/spray_zest/spray_zest_3.png",
   "/images/vintage/vintage_image_3.png",
   "/images/vintage/vintage_image_4.png",
+];
+
+// Replace these URLs with local files in public/songs/ (e.g. "/songs/track-1.mp3")
+export const playlistTracks = [
+  {
+    title: "Midnight Drift",
+    artist: "Abhinay's Pick · 01",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+  },
+  {
+    title: "Neon Horizon",
+    artist: "Abhinay's Pick · 02",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+  },
+  {
+    title: "Quiet Orbit",
+    artist: "Abhinay's Pick · 03",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+  },
 ];
